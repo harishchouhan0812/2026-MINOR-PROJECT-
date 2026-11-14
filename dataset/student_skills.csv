@@ -1,0 +1,29 @@
+id,student_id,skill_name,self_level,is_self_reported
+1,1,JavaScript,4,true
+2,1,React,3,true
+3,1,CSS,4,true
+4,1,Git,3,true
+5,2,Python,3,true
+6,2,SQL,2,true
+7,2,APIs,2,true
+8,2,Database management,2,true
+9,2,Git,2,true
+10,2,Backend frameworks,1,true
+11,3,Python,4,true
+12,3,SQL,3,true
+13,3,APIs,2,true
+14,3,Git,2,true
+15,3,Backend frameworks,1,true
+16,5,Python,4,true
+17,5,SQL,4,true
+18,5,APIs,3,true
+19,5,Database management,3,true
+20,5,Git,4,true
+21,5,Backend frameworks,3,true
+22,7,Python,3,true
+23,7,SQL,1,true
+24,7,APIs,1,true
+25,7,Git,1,true
+26,9,Networking,3,true
+27,9,Linux,2,true
+28,9,Security fundamentals,2,true

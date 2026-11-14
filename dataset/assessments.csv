@@ -1,0 +1,19 @@
+id,subject_id,name,assessment_type,max_marks,scheduled_at,academic_session
+1,1,DSA Quiz 1,theory,20,2025-08-12,2025-26-odd
+2,1,DSA Midterm,theory,50,2025-09-20,2025-26-odd
+3,1,DSA Quiz 2,theory,20,2025-10-18,2025-26-odd
+4,1,DSA Lab 1,practical,25,2025-08-25,2025-26-odd
+5,1,DSA Lab 2,practical,25,2025-10-05,2025-26-odd
+6,2,DBMS Quiz 1,theory,20,2025-08-14,2025-26-odd
+7,2,DBMS Midterm,theory,50,2025-09-22,2025-26-odd
+8,2,DBMS Lab 1,practical,25,2025-09-02,2025-26-odd
+9,3,OS Quiz 1,theory,20,2025-08-16,2025-26-odd
+10,3,OS Midterm,theory,50,2025-09-24,2025-26-odd
+11,3,OS Lab 1,practical,25,2025-09-04,2025-26-odd
+12,4,CN Quiz 1,theory,20,2025-08-18,2025-26-odd
+13,5,SE Assignment 1,mixed,30,2025-09-10,2025-26-odd
+14,6,Web Quiz 1,theory,20,2025-08-20,2025-26-odd
+15,6,Web Lab 1,practical,25,2025-09-06,2025-26-odd
+16,7,IT DBMS Quiz 1,theory,20,2025-08-21,2025-26-odd
+17,8,Compiler Quiz 1,theory,20,2025-08-22,2025-26-odd
+18,9,InfoSec Quiz 1,theory,20,2025-08-23,2025-26-odd

@@ -1,0 +1,81 @@
+question_id,topic_id,question_text,option_a,option_b,option_c,option_d,correct_option,difficulty,is_placeholder
+Q-SUB-001-T01-1,SUB-001-T01,Sample diagnostic question 1 about Arrays. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-001-T01-2,SUB-001-T01,Sample diagnostic question 2 about Arrays. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,moderate,True
+Q-SUB-001-T02-1,SUB-001-T02,Sample diagnostic question 1 about Linked Lists. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,easy,True
+Q-SUB-001-T02-2,SUB-001-T02,Sample diagnostic question 2 about Linked Lists. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,challenging,True
+Q-SUB-001-T03-1,SUB-001-T03,Sample diagnostic question 1 about Stacks and Queues. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,easy,True
+Q-SUB-001-T03-2,SUB-001-T03,Sample diagnostic question 2 about Stacks and Queues. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,moderate,True
+Q-SUB-001-T04-1,SUB-001-T04,Sample diagnostic question 1 about Trees. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,easy,True
+Q-SUB-001-T04-2,SUB-001-T04,Sample diagnostic question 2 about Trees. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,challenging,True
+Q-SUB-001-T05-1,SUB-001-T05,Sample diagnostic question 1 about Graphs. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,moderate,True
+Q-SUB-001-T05-2,SUB-001-T05,Sample diagnostic question 2 about Graphs. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,challenging,True
+Q-SUB-002-T01-1,SUB-002-T01,Sample diagnostic question 1 about ER Model. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,moderate,True
+Q-SUB-002-T01-2,SUB-002-T01,Sample diagnostic question 2 about ER Model. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,moderate,True
+Q-SUB-002-T02-1,SUB-002-T02,Sample diagnostic question 1 about Relational Model. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,challenging,True
+Q-SUB-002-T02-2,SUB-002-T02,Sample diagnostic question 2 about Relational Model. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-002-T03-1,SUB-002-T03,Sample diagnostic question 1 about SQL Queries. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,moderate,True
+Q-SUB-002-T03-2,SUB-002-T03,Sample diagnostic question 2 about SQL Queries. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,moderate,True
+Q-SUB-002-T04-1,SUB-002-T04,Sample diagnostic question 1 about Normalization. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,moderate,True
+Q-SUB-002-T04-2,SUB-002-T04,Sample diagnostic question 2 about Normalization. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-002-T05-1,SUB-002-T05,Sample diagnostic question 1 about Transactions. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,easy,True
+Q-SUB-002-T05-2,SUB-002-T05,Sample diagnostic question 2 about Transactions. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,easy,True
+Q-SUB-003-T01-1,SUB-003-T01,Sample diagnostic question 1 about Process Management. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,challenging,True
+Q-SUB-003-T01-2,SUB-003-T01,Sample diagnostic question 2 about Process Management. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,moderate,True
+Q-SUB-003-T02-1,SUB-003-T02,Sample diagnostic question 1 about CPU Scheduling. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,moderate,True
+Q-SUB-003-T02-2,SUB-003-T02,Sample diagnostic question 2 about CPU Scheduling. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,easy,True
+Q-SUB-003-T03-1,SUB-003-T03,Sample diagnostic question 1 about Synchronization. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,easy,True
+Q-SUB-003-T03-2,SUB-003-T03,Sample diagnostic question 2 about Synchronization. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,easy,True
+Q-SUB-003-T04-1,SUB-003-T04,Sample diagnostic question 1 about Deadlocks. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,challenging,True
+Q-SUB-003-T04-2,SUB-003-T04,Sample diagnostic question 2 about Deadlocks. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,moderate,True
+Q-SUB-003-T05-1,SUB-003-T05,Sample diagnostic question 1 about Memory Management. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,moderate,True
+Q-SUB-003-T05-2,SUB-003-T05,Sample diagnostic question 2 about Memory Management. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,challenging,True
+Q-SUB-004-T01-1,SUB-004-T01,Sample diagnostic question 1 about Network Models. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-004-T01-2,SUB-004-T01,Sample diagnostic question 2 about Network Models. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,moderate,True
+Q-SUB-004-T02-1,SUB-004-T02,Sample diagnostic question 1 about IP Addressing. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,easy,True
+Q-SUB-004-T02-2,SUB-004-T02,Sample diagnostic question 2 about IP Addressing. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,moderate,True
+Q-SUB-004-T03-1,SUB-004-T03,Sample diagnostic question 1 about Subnetting. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,easy,True
+Q-SUB-004-T03-2,SUB-004-T03,Sample diagnostic question 2 about Subnetting. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,moderate,True
+Q-SUB-004-T04-1,SUB-004-T04,Sample diagnostic question 1 about Routing. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,moderate,True
+Q-SUB-004-T04-2,SUB-004-T04,Sample diagnostic question 2 about Routing. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,easy,True
+Q-SUB-004-T05-1,SUB-004-T05,Sample diagnostic question 1 about Transport Layer. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,moderate,True
+Q-SUB-004-T05-2,SUB-004-T05,Sample diagnostic question 2 about Transport Layer. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,challenging,True
+Q-SUB-005-T01-1,SUB-005-T01,Sample diagnostic question 1 about SDLC Models. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-005-T01-2,SUB-005-T01,Sample diagnostic question 2 about SDLC Models. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,moderate,True
+Q-SUB-005-T02-1,SUB-005-T02,Sample diagnostic question 1 about Requirements Engineering. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-005-T02-2,SUB-005-T02,Sample diagnostic question 2 about Requirements Engineering. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-005-T03-1,SUB-005-T03,Sample diagnostic question 1 about Software Design. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,easy,True
+Q-SUB-005-T03-2,SUB-005-T03,Sample diagnostic question 2 about Software Design. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,moderate,True
+Q-SUB-005-T04-1,SUB-005-T04,Sample diagnostic question 1 about Testing. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,easy,True
+Q-SUB-005-T04-2,SUB-005-T04,Sample diagnostic question 2 about Testing. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,moderate,True
+Q-SUB-005-T05-1,SUB-005-T05,Sample diagnostic question 1 about Project Management. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,challenging,True
+Q-SUB-005-T05-2,SUB-005-T05,Sample diagnostic question 2 about Project Management. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-006-T01-1,SUB-006-T01,Sample diagnostic question 1 about Asymptotic Analysis. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,moderate,True
+Q-SUB-006-T01-2,SUB-006-T01,Sample diagnostic question 2 about Asymptotic Analysis. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,moderate,True
+Q-SUB-006-T02-1,SUB-006-T02,Sample diagnostic question 1 about Divide and Conquer. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,moderate,True
+Q-SUB-006-T02-2,SUB-006-T02,Sample diagnostic question 2 about Divide and Conquer. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,easy,True
+Q-SUB-006-T03-1,SUB-006-T03,Sample diagnostic question 1 about Greedy Algorithms. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,easy,True
+Q-SUB-006-T03-2,SUB-006-T03,Sample diagnostic question 2 about Greedy Algorithms. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,challenging,True
+Q-SUB-006-T04-1,SUB-006-T04,Sample diagnostic question 1 about Dynamic Programming. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,easy,True
+Q-SUB-006-T04-2,SUB-006-T04,Sample diagnostic question 2 about Dynamic Programming. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,challenging,True
+Q-SUB-006-T05-1,SUB-006-T05,Sample diagnostic question 1 about Graph Algorithms. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,challenging,True
+Q-SUB-006-T05-2,SUB-006-T05,Sample diagnostic question 2 about Graph Algorithms. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,easy,True
+Q-SUB-007-T01-1,SUB-007-T01,Sample diagnostic question 1 about HTML and CSS. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,challenging,True
+Q-SUB-007-T01-2,SUB-007-T01,Sample diagnostic question 2 about HTML and CSS. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,easy,True
+Q-SUB-007-T02-1,SUB-007-T02,Sample diagnostic question 1 about JavaScript Basics. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,easy,True
+Q-SUB-007-T02-2,SUB-007-T02,Sample diagnostic question 2 about JavaScript Basics. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,easy,True
+Q-SUB-007-T03-1,SUB-007-T03,Sample diagnostic question 1 about DOM Manipulation. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-007-T03-2,SUB-007-T03,Sample diagnostic question 2 about DOM Manipulation. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,moderate,True
+Q-SUB-007-T04-1,SUB-007-T04,Sample diagnostic question 1 about HTTP and APIs. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,challenging,True
+Q-SUB-007-T04-2,SUB-007-T04,Sample diagnostic question 2 about HTTP and APIs. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-007-T05-1,SUB-007-T05,Sample diagnostic question 1 about Frontend Framework Concepts. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,moderate,True
+Q-SUB-007-T05-2,SUB-007-T05,Sample diagnostic question 2 about Frontend Framework Concepts. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-008-T01-1,SUB-008-T01,Sample diagnostic question 1 about Python Basics. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,easy,True
+Q-SUB-008-T01-2,SUB-008-T01,Sample diagnostic question 2 about Python Basics. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,moderate,True
+Q-SUB-008-T02-1,SUB-008-T02,Sample diagnostic question 1 about Control Flow. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,challenging,True
+Q-SUB-008-T02-2,SUB-008-T02,Sample diagnostic question 2 about Control Flow. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,moderate,True
+Q-SUB-008-T03-1,SUB-008-T03,Sample diagnostic question 1 about Functions. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,moderate,True
+Q-SUB-008-T03-2,SUB-008-T03,Sample diagnostic question 2 about Functions. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,B,moderate,True
+Q-SUB-008-T04-1,SUB-008-T04,Sample diagnostic question 1 about Data Structures. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,challenging,True
+Q-SUB-008-T04-2,SUB-008-T04,Sample diagnostic question 2 about Data Structures. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,D,easy,True
+Q-SUB-008-T05-1,SUB-008-T05,Sample diagnostic question 1 about File Handling and Exceptions. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,C,moderate,True
+Q-SUB-008-T05-2,SUB-008-T05,Sample diagnostic question 2 about File Handling and Exceptions. Replace with faculty-reviewed question text.,Option A,Option B,Option C,Option D,A,moderate,True

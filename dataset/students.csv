@@ -1,0 +1,13 @@
+id,student_code,full_name,email,department_id,semester,pattern
+1,STU-CSE-1001,Meera Iyer,meera.iyer@studentos.demo,1,5,improving
+2,STU-CSE-1002,Aarav Mehta,aarav.mehta@studentos.demo,1,5,declining
+3,STU-CSE-1003,Kabir Singh,kabir.singh@studentos.demo,1,5,theory_practical
+4,STU-CSE-1004,Rohan Patel,rohan.patel@studentos.demo,1,5,inconsistent
+5,STU-CSE-1005,Diya Sharma,diya.sharma@studentos.demo,1,5,balanced
+6,STU-CSE-1006,Anika Rao,anika.rao@studentos.demo,1,5,insufficient
+7,STU-CSE-1007,Vihaan Kapoor,vihaan.kapoor@studentos.demo,1,6,career_gap
+8,STU-IT-1008,Sara Khan,sara.khan@studentos.demo,2,5,balanced
+9,STU-CSE-1009,Ishaan Gupta,ishaan.gupta@studentos.demo,1,5,topic_gap
+10,STU-CSE-1010,Nisha Verma,nisha.verma@studentos.demo,1,5,improving
+11,STU-IT-1011,Advait Joshi,advait.joshi@studentos.demo,2,6,balanced
+12,STU-CSE-1012,Tara Menon,tara.menon@studentos.demo,1,4,insufficient

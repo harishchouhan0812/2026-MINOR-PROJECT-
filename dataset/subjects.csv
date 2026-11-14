@@ -1,0 +1,10 @@
+id,department_id,code,name,semester
+1,1,CS501,Data Structures and Algorithms,5
+2,1,CS502,Database Management Systems,5
+3,1,CS503,Operating Systems,5
+4,1,CS504,Computer Networks,5
+5,1,CS505,Software Engineering,5
+6,2,IT501,Web Technologies,5
+7,2,IT502,Database Management Systems,5
+8,1,CS601,Compiler Design,6
+9,2,IT601,Information Security,6

@@ -1,0 +1,13 @@
+id,student_id,career_path_id,bio,personal_goals_text
+1,1,2,Interested in accessible frontend engineering.,Raise DSA confidence while keeping UI practice consistent.
+2,2,1,Wants to become a backend developer.,Stabilize recent DSA results and rebuild a weekly study rhythm.
+3,3,1,Comfortable with written exams; less practice in labs.,Convert theory knowledge into working programs.
+4,4,3,Performance varies widely between assessments.,Build a more even revision schedule.
+5,5,1,Steady across theory and labs.,Deepen graph algorithms and SQL query design.
+6,6,,Recently transferred; limited local records.,Complete diagnostic quizzes to establish a baseline.
+7,7,1,Clear backend career interest with incomplete skills.,"Learn SQL, APIs, and Git through small projects."
+8,8,2,IT student focused on web technologies.,Improve JavaScript problem solving.
+9,9,4,"Strong arrays and trees, weaker graphs.",Practice graph representations and traversals.
+10,10,3,Improving DBMS scores after extra SQL practice.,Move from SQL drills to transaction concepts.
+11,11,4,Exploring defensive security.,Connect networking theory to lab work.
+12,12,2,Fourth-semester student with few uploaded records.,Add diagnostic evidence before planning a large workload.

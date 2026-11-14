@@ -1,0 +1,21 @@
+id,career_path_id,skill_name,importance
+1,1,Python,core
+2,1,SQL,core
+3,1,APIs,core
+4,1,Database management,core
+5,1,Git,core
+6,1,Backend frameworks,core
+7,2,JavaScript,core
+8,2,React,core
+9,2,CSS,core
+10,2,Git,core
+11,2,Accessibility,supporting
+12,3,Python,core
+13,3,SQL,core
+14,3,Pandas,core
+15,3,Statistics,core
+16,3,Data visualization,core
+17,4,Networking,core
+18,4,Linux,core
+19,4,Security fundamentals,core
+20,4,Python,supporting

@@ -1,0 +1,5 @@
+id,student_id,title,description,status,deadline,created_at
+1,2,Rebuild Linked List fluency,"Short daily practice covering insertion, deletion, and tracing.",active,2025-11-15,2025-10-20
+2,3,Raise DSA lab implementation quality,Convert lecture notes into working programs each week.,active,2025-11-20,2025-10-12
+3,1,Keep DSA improvement going,Maintain the current revision cadence through the next quiz.,active,2025-11-10,2025-10-08
+4,9,Practice graph algorithms,"BFS, DFS, and adjacency list implementations.",active,2025-11-18,2025-10-16

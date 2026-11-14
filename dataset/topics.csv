@@ -1,0 +1,21 @@
+id,subject_id,name,order_index
+1,1,Arrays,1
+2,1,Linked Lists,2
+3,1,Trees,3
+4,1,Graphs,4
+5,2,ER Model,1
+6,2,Normalization,2
+7,2,SQL,3
+8,2,Transactions,4
+9,3,Processes,1
+10,3,CPU Scheduling,2
+11,3,Memory Management,3
+12,3,Deadlocks,4
+13,4,OSI Model,1
+14,4,Routing,2
+15,6,HTML and CSS,1
+16,6,JavaScript,2
+17,7,SQL,1
+18,7,Normalization,2
+19,9,Security Fundamentals,1
+20,9,Access Control,2

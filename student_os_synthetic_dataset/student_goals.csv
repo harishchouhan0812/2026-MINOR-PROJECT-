@@ -1,0 +1,151 @@
+goal_id,student_id,goal_category,goal_title,target_date,status
+GOAL-0001,STU-0001,Career,Build a portfolio project,2027-01-31,completed
+GOAL-0002,STU-0002,Technical skill,Improve semester performance,2027-01-31,paused
+GOAL-0003,STU-0003,Career,Explore career pathways,2027-01-31,active
+GOAL-0004,STU-0004,Study habit,Improve semester performance,2027-01-31,active
+GOAL-0005,STU-0005,Technical skill,Improve programming problem solving,2027-01-31,active
+GOAL-0006,STU-0006,Career,Improve semester performance,2027-01-31,active
+GOAL-0007,STU-0007,Technical skill,Improve semester performance,2027-01-31,active
+GOAL-0008,STU-0008,Career,Improve semester performance,2027-01-31,active
+GOAL-0009,STU-0009,Study habit,Strengthen database concepts,2027-01-31,active
+GOAL-0010,STU-0010,Career,Explore career pathways,2027-01-31,active
+GOAL-0011,STU-0011,Career,Build a portfolio project,2027-01-31,active
+GOAL-0012,STU-0012,Career,Become more consistent with practice,2027-01-31,active
+GOAL-0013,STU-0013,Academic,Improve semester performance,2027-01-31,completed
+GOAL-0014,STU-0014,Study habit,Strengthen database concepts,2027-01-31,active
+GOAL-0015,STU-0015,Study habit,Strengthen database concepts,2027-01-31,active
+GOAL-0016,STU-0016,Career,Build a portfolio project,2027-01-31,active
+GOAL-0017,STU-0017,Technical skill,Become more consistent with practice,2027-01-31,active
+GOAL-0018,STU-0018,Study habit,Improve programming problem solving,2027-01-31,active
+GOAL-0019,STU-0019,Career,Explore career pathways,2027-01-31,active
+GOAL-0020,STU-0020,Technical skill,Improve semester performance,2027-01-31,paused
+GOAL-0021,STU-0021,Academic,Improve semester performance,2027-01-31,active
+GOAL-0022,STU-0022,Study habit,Become more consistent with practice,2027-01-31,active
+GOAL-0023,STU-0023,Career,Build a portfolio project,2027-01-31,active
+GOAL-0024,STU-0024,Technical skill,Explore career pathways,2027-01-31,completed
+GOAL-0025,STU-0025,Academic,Improve programming problem solving,2027-01-31,active
+GOAL-0026,STU-0026,Technical skill,Improve programming problem solving,2027-01-31,active
+GOAL-0027,STU-0027,Academic,Improve semester performance,2027-01-31,active
+GOAL-0028,STU-0028,Study habit,Explore career pathways,2027-01-31,active
+GOAL-0029,STU-0029,Technical skill,Build a portfolio project,2027-01-31,active
+GOAL-0030,STU-0030,Academic,Strengthen database concepts,2027-01-31,active
+GOAL-0031,STU-0031,Career,Strengthen database concepts,2027-01-31,completed
+GOAL-0032,STU-0032,Study habit,Become more consistent with practice,2027-01-31,active
+GOAL-0033,STU-0033,Study habit,Improve semester performance,2027-01-31,active
+GOAL-0034,STU-0034,Academic,Become more consistent with practice,2027-01-31,active
+GOAL-0035,STU-0035,Study habit,Improve programming problem solving,2027-01-31,active
+GOAL-0036,STU-0036,Career,Improve programming problem solving,2027-01-31,active
+GOAL-0037,STU-0037,Study habit,Strengthen database concepts,2027-01-31,active
+GOAL-0038,STU-0038,Study habit,Become more consistent with practice,2027-01-31,active
+GOAL-0039,STU-0039,Academic,Improve semester performance,2027-01-31,active
+GOAL-0040,STU-0040,Technical skill,Become more consistent with practice,2027-01-31,active
+GOAL-0041,STU-0041,Career,Become more consistent with practice,2027-01-31,active
+GOAL-0042,STU-0042,Academic,Build a portfolio project,2027-01-31,active
+GOAL-0043,STU-0043,Technical skill,Become more consistent with practice,2027-01-31,completed
+GOAL-0044,STU-0044,Academic,Strengthen database concepts,2027-01-31,active
+GOAL-0045,STU-0045,Academic,Build a portfolio project,2027-01-31,paused
+GOAL-0046,STU-0046,Study habit,Build a portfolio project,2027-01-31,active
+GOAL-0047,STU-0047,Academic,Explore career pathways,2027-01-31,active
+GOAL-0048,STU-0048,Technical skill,Improve semester performance,2027-01-31,active
+GOAL-0049,STU-0049,Career,Explore career pathways,2027-01-31,active
+GOAL-0050,STU-0050,Study habit,Explore career pathways,2027-01-31,active
+GOAL-0051,STU-0051,Career,Strengthen database concepts,2027-01-31,active
+GOAL-0052,STU-0052,Academic,Improve programming problem solving,2027-01-31,active
+GOAL-0053,STU-0053,Academic,Strengthen database concepts,2027-01-31,active
+GOAL-0054,STU-0054,Career,Explore career pathways,2027-01-31,active
+GOAL-0055,STU-0055,Study habit,Improve semester performance,2027-01-31,active
+GOAL-0056,STU-0056,Career,Strengthen database concepts,2027-01-31,completed
+GOAL-0057,STU-0057,Career,Improve semester performance,2027-01-31,active
+GOAL-0058,STU-0058,Career,Improve programming problem solving,2027-01-31,active
+GOAL-0059,STU-0059,Technical skill,Explore career pathways,2027-01-31,completed
+GOAL-0060,STU-0060,Career,Strengthen database concepts,2027-01-31,active
+GOAL-0061,STU-0061,Study habit,Become more consistent with practice,2027-01-31,active
+GOAL-0062,STU-0062,Technical skill,Improve programming problem solving,2027-01-31,active
+GOAL-0063,STU-0063,Technical skill,Improve semester performance,2027-01-31,active
+GOAL-0064,STU-0064,Career,Improve semester performance,2027-01-31,active
+GOAL-0065,STU-0065,Academic,Improve semester performance,2027-01-31,active
+GOAL-0066,STU-0066,Career,Strengthen database concepts,2027-01-31,active
+GOAL-0067,STU-0067,Study habit,Build a portfolio project,2027-01-31,active
+GOAL-0068,STU-0068,Study habit,Improve programming problem solving,2027-01-31,active
+GOAL-0069,STU-0069,Academic,Become more consistent with practice,2027-01-31,active
+GOAL-0070,STU-0070,Academic,Explore career pathways,2027-01-31,active
+GOAL-0071,STU-0071,Academic,Explore career pathways,2027-01-31,active
+GOAL-0072,STU-0072,Study habit,Build a portfolio project,2027-01-31,active
+GOAL-0073,STU-0073,Academic,Become more consistent with practice,2027-01-31,completed
+GOAL-0074,STU-0074,Technical skill,Become more consistent with practice,2027-01-31,active
+GOAL-0075,STU-0075,Career,Become more consistent with practice,2027-01-31,completed
+GOAL-0076,STU-0076,Career,Improve semester performance,2027-01-31,active
+GOAL-0077,STU-0077,Career,Improve semester performance,2027-01-31,active
+GOAL-0078,STU-0078,Academic,Strengthen database concepts,2027-01-31,active
+GOAL-0079,STU-0079,Technical skill,Improve semester performance,2027-01-31,active
+GOAL-0080,STU-0080,Study habit,Improve semester performance,2027-01-31,active
+GOAL-0081,STU-0081,Academic,Build a portfolio project,2027-01-31,active
+GOAL-0082,STU-0082,Academic,Explore career pathways,2027-01-31,active
+GOAL-0083,STU-0083,Study habit,Improve programming problem solving,2027-01-31,active
+GOAL-0084,STU-0084,Technical skill,Build a portfolio project,2027-01-31,active
+GOAL-0085,STU-0085,Study habit,Build a portfolio project,2027-01-31,active
+GOAL-0086,STU-0086,Career,Improve semester performance,2027-01-31,active
+GOAL-0087,STU-0087,Career,Build a portfolio project,2027-01-31,active
+GOAL-0088,STU-0088,Career,Explore career pathways,2027-01-31,active
+GOAL-0089,STU-0089,Career,Improve semester performance,2027-01-31,active
+GOAL-0090,STU-0090,Study habit,Strengthen database concepts,2027-01-31,active
+GOAL-0091,STU-0091,Study habit,Build a portfolio project,2027-01-31,active
+GOAL-0092,STU-0092,Career,Improve semester performance,2027-01-31,completed
+GOAL-0093,STU-0093,Study habit,Explore career pathways,2027-01-31,active
+GOAL-0094,STU-0094,Career,Improve semester performance,2027-01-31,active
+GOAL-0095,STU-0095,Academic,Improve programming problem solving,2027-01-31,paused
+GOAL-0096,STU-0096,Academic,Strengthen database concepts,2027-01-31,completed
+GOAL-0097,STU-0097,Study habit,Improve programming problem solving,2027-01-31,active
+GOAL-0098,STU-0098,Career,Become more consistent with practice,2027-01-31,active
+GOAL-0099,STU-0099,Academic,Strengthen database concepts,2027-01-31,active
+GOAL-0100,STU-0100,Academic,Improve programming problem solving,2027-01-31,completed
+GOAL-0101,STU-0101,Study habit,Become more consistent with practice,2027-01-31,active
+GOAL-0102,STU-0102,Technical skill,Explore career pathways,2027-01-31,active
+GOAL-0103,STU-0103,Career,Strengthen database concepts,2027-01-31,active
+GOAL-0104,STU-0104,Career,Become more consistent with practice,2027-01-31,active
+GOAL-0105,STU-0105,Academic,Build a portfolio project,2027-01-31,active
+GOAL-0106,STU-0106,Career,Become more consistent with practice,2027-01-31,active
+GOAL-0107,STU-0107,Career,Improve semester performance,2027-01-31,active
+GOAL-0108,STU-0108,Study habit,Become more consistent with practice,2027-01-31,active
+GOAL-0109,STU-0109,Study habit,Strengthen database concepts,2027-01-31,active
+GOAL-0110,STU-0110,Academic,Build a portfolio project,2027-01-31,active
+GOAL-0111,STU-0111,Career,Strengthen database concepts,2027-01-31,active
+GOAL-0112,STU-0112,Study habit,Become more consistent with practice,2027-01-31,active
+GOAL-0113,STU-0113,Academic,Build a portfolio project,2027-01-31,active
+GOAL-0114,STU-0114,Study habit,Explore career pathways,2027-01-31,active
+GOAL-0115,STU-0115,Academic,Explore career pathways,2027-01-31,completed
+GOAL-0116,STU-0116,Academic,Improve semester performance,2027-01-31,active
+GOAL-0117,STU-0117,Academic,Build a portfolio project,2027-01-31,active
+GOAL-0118,STU-0118,Technical skill,Explore career pathways,2027-01-31,active
+GOAL-0119,STU-0119,Technical skill,Improve semester performance,2027-01-31,paused
+GOAL-0120,STU-0120,Study habit,Improve programming problem solving,2027-01-31,active
+GOAL-0121,STU-0121,Study habit,Strengthen database concepts,2027-01-31,completed
+GOAL-0122,STU-0122,Study habit,Explore career pathways,2027-01-31,paused
+GOAL-0123,STU-0123,Career,Strengthen database concepts,2027-01-31,active
+GOAL-0124,STU-0124,Technical skill,Improve programming problem solving,2027-01-31,active
+GOAL-0125,STU-0125,Study habit,Build a portfolio project,2027-01-31,active
+GOAL-0126,STU-0126,Academic,Build a portfolio project,2027-01-31,active
+GOAL-0127,STU-0127,Technical skill,Explore career pathways,2027-01-31,paused
+GOAL-0128,STU-0128,Academic,Improve semester performance,2027-01-31,completed
+GOAL-0129,STU-0129,Career,Improve semester performance,2027-01-31,active
+GOAL-0130,STU-0130,Career,Improve programming problem solving,2027-01-31,active
+GOAL-0131,STU-0131,Technical skill,Strengthen database concepts,2027-01-31,active
+GOAL-0132,STU-0132,Study habit,Become more consistent with practice,2027-01-31,active
+GOAL-0133,STU-0133,Career,Improve semester performance,2027-01-31,active
+GOAL-0134,STU-0134,Academic,Explore career pathways,2027-01-31,active
+GOAL-0135,STU-0135,Academic,Build a portfolio project,2027-01-31,active
+GOAL-0136,STU-0136,Technical skill,Explore career pathways,2027-01-31,completed
+GOAL-0137,STU-0137,Academic,Become more consistent with practice,2027-01-31,completed
+GOAL-0138,STU-0138,Career,Become more consistent with practice,2027-01-31,active
+GOAL-0139,STU-0139,Career,Become more consistent with practice,2027-01-31,active
+GOAL-0140,STU-0140,Career,Become more consistent with practice,2027-01-31,active
+GOAL-0141,STU-0141,Career,Strengthen database concepts,2027-01-31,active
+GOAL-0142,STU-0142,Academic,Explore career pathways,2027-01-31,active
+GOAL-0143,STU-0143,Academic,Improve programming problem solving,2027-01-31,active
+GOAL-0144,STU-0144,Academic,Build a portfolio project,2027-01-31,active
+GOAL-0145,STU-0145,Technical skill,Build a portfolio project,2027-01-31,active
+GOAL-0146,STU-0146,Career,Become more consistent with practice,2027-01-31,active
+GOAL-0147,STU-0147,Study habit,Strengthen database concepts,2027-01-31,active
+GOAL-0148,STU-0148,Academic,Build a portfolio project,2027-01-31,active
+GOAL-0149,STU-0149,Academic,Explore career pathways,2027-01-31,completed
+GOAL-0150,STU-0150,Study habit,Strengthen database concepts,2027-01-31,active
