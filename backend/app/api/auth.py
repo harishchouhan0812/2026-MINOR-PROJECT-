@@ -57,6 +57,10 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == payload.email.lower()).one_or_none()
     if user is None or not verify_password(payload.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Invalid email or password")
+    
+    if not user.is_active:
+        raise HTTPException(status_code=403, detail="Your account has been suspended")
+    
     token = create_access_token(str(user.id), {"role": user.role.name})
     return {"access_token": token, "token_type": "bearer", "user": _user_payload(user)}
 

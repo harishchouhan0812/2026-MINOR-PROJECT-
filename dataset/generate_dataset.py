@@ -129,20 +129,47 @@ def main() -> None:
         ],
     )
 
-    students = [
-        (1, "STU-CSE-1001", "Meera Iyer", "meera.iyer@studentos.demo", 1, 5, "improving"),
-        (2, "STU-CSE-1002", "Aarav Mehta", "aarav.mehta@studentos.demo", 1, 5, "declining"),
-        (3, "STU-CSE-1003", "Kabir Singh", "kabir.singh@studentos.demo", 1, 5, "theory_practical"),
-        (4, "STU-CSE-1004", "Rohan Patel", "rohan.patel@studentos.demo", 1, 5, "inconsistent"),
-        (5, "STU-CSE-1005", "Diya Sharma", "diya.sharma@studentos.demo", 1, 5, "balanced"),
-        (6, "STU-CSE-1006", "Anika Rao", "anika.rao@studentos.demo", 1, 5, "insufficient"),
-        (7, "STU-CSE-1007", "Vihaan Kapoor", "vihaan.kapoor@studentos.demo", 1, 6, "career_gap"),
-        (8, "STU-IT-1008", "Sara Khan", "sara.khan@studentos.demo", 2, 5, "balanced"),
-        (9, "STU-CSE-1009", "Ishaan Gupta", "ishaan.gupta@studentos.demo", 1, 5, "topic_gap"),
-        (10, "STU-CSE-1010", "Nisha Verma", "nisha.verma@studentos.demo", 1, 5, "improving"),
-        (11, "STU-IT-1011", "Advait Joshi", "advait.joshi@studentos.demo", 2, 6, "balanced"),
-        (12, "STU-CSE-1012", "Tara Menon", "tara.menon@studentos.demo", 1, 4, "insufficient"),
+    # Generate 500 students with realistic Indian names
+    import random
+    
+    first_names = [
+        "Aarav", "Vivaan", "Aditya", "Vihaan", "Arjun", "Sai", "Arnav", "Ayaan", "Krishna", "Ishaan",
+        "Shaurya", "Atharv", "Advait", "Pranav", "Dhruv", "Aadhya", "Ananya", "Pari", "Anika", "Saanvi",
+        "Sara", "Diya", "Ira", "Myra", "Riya", "Navya", "Priya", "Avni", "Shanaya", "Meera",
+        "Kabir", "Rohan", "Aryan", "Dev", "Reyansh", "Kiaan", "Nisha", "Tara", "Zara", "Aadhira",
+        "Anvi", "Divya", "Jiya", "Kiara", "Mira", "Neha", "Pooja", "Radhika", "Shreya", "Tanvi",
+        "Abhay", "Adarsh", "Akash", "Amit", "Ankit", "Ashish", "Ayush", "Bharat", "Chetan", "Daksh",
+        "Deepak", "Gaurav", "Harsh", "Hemant", "Jatin", "Karan", "Kartik", "Lokesh", "Manish", "Mohit",
+        "Nakul", "Nikhil", "Omkar", "Pankaj", "Prakash", "Rahul", "Rajat", "Ravi", "Sachin", "Sahil",
+        "Sameer", "Sandeep", "Sanjay", "Saurabh", "Shiv", "Sumit", "Suresh", "Tarun", "Uday", "Varun",
+        "Vikas", "Vinay", "Vishal", "Yash", "Yogesh", "Aditi", "Anjali", "Ankita", "Aparna", "Bhavna"
     ]
+    
+    last_names = [
+        "Sharma", "Verma", "Patel", "Kumar", "Singh", "Gupta", "Mehta", "Jain", "Agarwal", "Reddy",
+        "Rao", "Iyer", "Nair", "Pillai", "Menon", "Khan", "Chopra", "Kapoor", "Malhotra", "Bhatia",
+        "Joshi", "Desai", "Shah", "Gandhi", "Thakur", "Pandey", "Mishra", "Saxena", "Chawla", "Sethi",
+        "Arora", "Kohli", "Bansal", "Goyal", "Mittal", "Ahluwalia", "Bajaj", "Taneja", "Khanna", "Sood",
+        "Dutta", "Sengupta", "Chatterjee", "Mukherjee", "Banerjee", "Das", "Bose", "Roy", "Sinha", "Ghosh"
+    ]
+    
+    patterns = ["improving", "declining", "theory_practical", "inconsistent", "balanced", "insufficient", "career_gap", "topic_gap"]
+    departments = [1, 1, 1, 2]  # 75% CSE, 25% IT
+    semesters = [4, 5, 5, 5, 6]  # Mostly semester 5
+    
+    students = []
+    for i in range(1, 501):
+        first = random.choice(first_names)
+        last = random.choice(last_names)
+        full_name = f"{first} {last}"
+        dept = random.choice(departments)
+        dept_code = "CSE" if dept == 1 else "IT"
+        email = f"{first.lower()}.{last.lower()}{i}@studentos.demo"
+        student_code = f"STU-{dept_code}-{1000+i}"
+        semester = random.choice(semesters)
+        pattern = random.choice(patterns)
+        
+        students.append((i, student_code, full_name, email, dept, semester, pattern))
     write_csv(
         "students.csv",
         [
@@ -158,44 +185,72 @@ def main() -> None:
             for i, code, name, email, dept, sem, pattern in students
         ],
     )
-    write_csv(
-        "student_profiles.csv",
-        [
-            {"id": 1, "student_id": 1, "career_path_id": 2, "bio": "Interested in accessible frontend engineering.", "personal_goals_text": "Raise DSA confidence while keeping UI practice consistent."},
-            {"id": 2, "student_id": 2, "career_path_id": 1, "bio": "Wants to become a backend developer.", "personal_goals_text": "Stabilize recent DSA results and rebuild a weekly study rhythm."},
-            {"id": 3, "student_id": 3, "career_path_id": 1, "bio": "Comfortable with written exams; less practice in labs.", "personal_goals_text": "Convert theory knowledge into working programs."},
-            {"id": 4, "student_id": 4, "career_path_id": 3, "bio": "Performance varies widely between assessments.", "personal_goals_text": "Build a more even revision schedule."},
-            {"id": 5, "student_id": 5, "career_path_id": 1, "bio": "Steady across theory and labs.", "personal_goals_text": "Deepen graph algorithms and SQL query design."},
-            {"id": 6, "student_id": 6, "career_path_id": "", "bio": "Recently transferred; limited local records.", "personal_goals_text": "Complete diagnostic quizzes to establish a baseline."},
-            {"id": 7, "student_id": 7, "career_path_id": 1, "bio": "Clear backend career interest with incomplete skills.", "personal_goals_text": "Learn SQL, APIs, and Git through small projects."},
-            {"id": 8, "student_id": 8, "career_path_id": 2, "bio": "IT student focused on web technologies.", "personal_goals_text": "Improve JavaScript problem solving."},
-            {"id": 9, "student_id": 9, "career_path_id": 4, "bio": "Strong arrays and trees, weaker graphs.", "personal_goals_text": "Practice graph representations and traversals."},
-            {"id": 10, "student_id": 10, "career_path_id": 3, "bio": "Improving DBMS scores after extra SQL practice.", "personal_goals_text": "Move from SQL drills to transaction concepts."},
-            {"id": 11, "student_id": 11, "career_path_id": 4, "bio": "Exploring defensive security.", "personal_goals_text": "Connect networking theory to lab work."},
-            {"id": 12, "student_id": 12, "career_path_id": 2, "bio": "Fourth-semester student with few uploaded records.", "personal_goals_text": "Add diagnostic evidence before planning a large workload."},
-        ],
-    )
+    # Generate student profiles for all 500 students
+    bios = [
+        "Interested in software development.",
+        "Wants to become a backend developer.",
+        "Passionate about web technologies.",
+        "Exploring data science and analytics.",
+        "Focus on cybersecurity.",
+        "Learning full-stack development.",
+        "Interested in cloud computing.",
+        "Exploring AI and machine learning.",
+    ]
+    goals = [
+        "Improve programming skills.",
+        "Master data structures and algorithms.",
+        "Build strong foundation in databases.",
+        "Enhance practical coding abilities.",
+        "Develop project portfolio.",
+        "Strengthen problem-solving skills.",
+        "Learn industry best practices.",
+        "Prepare for competitive coding.",
+    ]
+    
+    profiles = []
+    for i in range(1, 501):
+        profiles.append({
+            "id": i,
+            "student_id": i,
+            "career_path_id": random.randint(1, 4),
+            "bio": random.choice(bios),
+            "personal_goals_text": random.choice(goals)
+        })
+    write_csv("student_profiles.csv", profiles)
 
+    # Generate enrollments for all students
     enrollments = []
     eid = 1
     cse_sem5 = [1, 2, 3, 4, 5]
-    for sid in [1, 2, 3, 4, 5, 6, 9, 10]:
-        for sub in cse_sem5:
-            enrollments.append(
-                {
-                    "id": eid,
-                    "student_id": sid,
-                    "subject_id": sub,
-                    "academic_session": "2025-26-odd",
-                }
-            )
+    cse_sem6 = [8]
+    it_sem5 = [6, 7]
+    it_sem6 = [9]
+    
+    for i in range(1, 501):
+        student = students[i-1]
+        dept = student[4]
+        semester = student[5]
+        
+        if dept == 1:  # CSE
+            if semester == 5:
+                subjects_list = cse_sem5
+            else:
+                subjects_list = cse_sem6
+        else:  # IT
+            if semester == 5:
+                subjects_list = it_sem5
+            else:
+                subjects_list = it_sem6
+        
+        for sub in subjects_list:
+            enrollments.append({
+                "id": eid,
+                "student_id": i,
+                "subject_id": sub,
+                "academic_session": "2025-26-odd",
+            })
             eid += 1
-    enrollments.append({"id": eid, "student_id": 7, "subject_id": 8, "academic_session": "2025-26-odd"})
-    eid += 1
-    for sub in [6, 7]:
-        enrollments.append({"id": eid, "student_id": 8, "subject_id": sub, "academic_session": "2025-26-odd"})
-        eid += 1
-    enrollments.append({"id": eid, "student_id": 11, "subject_id": 9, "academic_session": "2025-26-odd"})
+    
     write_csv("enrollments.csv", enrollments)
 
     assessments = [
@@ -331,63 +386,86 @@ def main() -> None:
         )
         tid += 1
 
-    # DSA topics: Arrays, Linked Lists, Trees, Graphs
-    topic_map = {
-        1: [78, 70, 74, 68],
-        2: [72, 38, 55, 33],
-        3: [86, 80, 78, 61],
-        4: [84, 46, 71, 40],
-        5: [76, 74, 75, 73],
-        9: [85, 48, 76, 39],
-        10: [64, 60, 71, 58],
-    }
-    for sid, scores in topic_map.items():
-        for topic_id, pct in zip([1, 2, 3, 4], scores):
-            add_topic(sid, topic_id, pct, "assessment", "2", "2025-09-21")
+    # Generate realistic assessment results for all 500 students
+    results = []
+    rid = 1
 
-    dbms_topics = {
-        1: [70, 66, 80, 62],
-        2: [68, 44, 51, 40],
-        5: [74, 73, 76, 72],
-        10: [60, 58, 82, 55],
-    }
-    for sid, scores in dbms_topics.items():
-        for topic_id, pct in zip([5, 6, 7, 8], scores):
-            add_topic(sid, topic_id, pct, "assessment", "7", "2025-09-23")
+    def marks_from_percent(percent: float, max_marks: int) -> float:
+        return round(max_marks * percent / 100, 1)
 
-    write_csv("topic_scores.csv", topic_scores)
+    def add_result(student_id: int, assessment_id: int, percent: float, max_marks: int, recorded_at: str) -> None:
+        nonlocal rid
+        results.append({
+            "id": rid,
+            "assessment_id": assessment_id,
+            "student_id": student_id,
+            "marks_obtained": marks_from_percent(percent, max_marks),
+            "recorded_at": recorded_at,
+        })
+        rid += 1
+    
+    # Generate results based on student pattern
+    for i in range(1, 501):
+        student = students[i-1]
+        pattern = student[6]
+        dept = student[4]
+        semester = student[5]
+        
+        # Generate base performance (40-95%)
+        base_perf = random.randint(40, 95)
+        
+        if dept == 1 and semester == 5:  # CSE Sem 5
+            # DSA assessments (1, 2, 3, 4, 5)
+            if pattern == "improving":
+                perfs = [base_perf, base_perf + 8, base_perf + 15]
+            elif pattern == "declining":
+                perfs = [base_perf + 20, base_perf + 10, base_perf]
+            elif pattern == "inconsistent":
+                perfs = [base_perf + 15, base_perf - 10, base_perf + 12]
+            else:
+                perfs = [base_perf, base_perf + random.randint(-3, 3), base_perf + random.randint(-3, 3)]
+            
+            # Cap at 95%
+            perfs = [min(p, 95) for p in perfs]
+            
+            # DSA Theory
+            add_result(i, 1, perfs[0], 20, "2025-08-13")
+            add_result(i, 2, perfs[1], 50, "2025-09-21")
+            add_result(i, 3, perfs[2], 20, "2025-10-19")
+            
+            # DSA Practical
+            practical_adj = -15 if pattern == "theory_practical" else random.randint(-5, 5)
+            add_result(i, 4, min(max(perfs[0] + practical_adj, 30), 95), 25, "2025-08-26")
+            add_result(i, 5, min(max(perfs[1] + practical_adj, 30), 95), 25, "2025-10-06")
+            
+            # DBMS assessments (6, 7, 8)
+            dbms_base = random.randint(45, 90)
+            add_result(i, 6, dbms_base, 20, "2025-08-15")
+            add_result(i, 7, dbms_base + random.randint(-8, 8), 50, "2025-09-23")
+            add_result(i, 8, dbms_base + random.randint(-5, 5), 25, "2025-09-03")
+            
+            # OS assessments (9, 10, 11)
+            os_base = random.randint(45, 90)
+            add_result(i, 9, os_base, 20, "2025-08-17")
+            add_result(i, 10, os_base + random.randint(-8, 8), 50, "2025-09-25")
+            add_result(i, 11, os_base + random.randint(-5, 5), 25, "2025-09-05")
+            
+            # CN and SE
+            add_result(i, 12, random.randint(50, 90), 20, "2025-08-19")
+            add_result(i, 13, random.randint(50, 90), 30, "2025-09-11")
+            
+        elif dept == 1 and semester == 6:  # CSE Sem 6
+            add_result(i, 17, random.randint(50, 90), 20, "2025-08-23")
+            
+        elif dept == 2 and semester == 5:  # IT Sem 5
+            add_result(i, 14, random.randint(50, 90), 20, "2025-08-21")
+            add_result(i, 15, random.randint(50, 90), 25, "2025-09-07")
+            add_result(i, 16, random.randint(50, 90), 20, "2025-08-22")
+            
+        elif dept == 2 and semester == 6:  # IT Sem 6
+            add_result(i, 18, random.randint(50, 90), 20, "2025-08-24")
 
-    attendance = []
-    aid = 1
-    attendance_profile = {
-        1: (38, 42),
-        2: (28, 42),
-        3: (36, 42),
-        4: (22, 42),
-        5: (40, 42),
-        9: (34, 42),
-        10: (37, 42),
-        8: (18, 20),
-    }
-    subject_for = {sid: cse_sem5 for sid in [1, 2, 3, 4, 5, 9, 10]}
-    subject_for[8] = [6, 7]
-    for sid, subjects_list in subject_for.items():
-        attended, conducted = attendance_profile[sid]
-        for sub in subjects_list:
-            attendance.append(
-                {
-                    "id": aid,
-                    "student_id": sid,
-                    "subject_id": sub,
-                    "academic_session": "2025-26-odd",
-                    "attended": attended,
-                    "conducted": conducted,
-                    "period_start": "2025-08-01",
-                    "period_end": "2025-10-31",
-                }
-            )
-            aid += 1
-    write_csv("attendance_summaries.csv", attendance)
+    write_csv("assessment_results.csv", results)
 
     student_skills = [
         (1, 1, "JavaScript", 4),

@@ -16,25 +16,62 @@ import {
   Coffee,
   X,
   Trophy,
-  Star,
   Sparkles,
 } from "lucide-react";
 import api from "../services/api";
 import { ErrorState } from "../components/ui.jsx";
 import { AchievementBadge, StreakCounter, LoadingSkeleton, EmptyState } from "../components/enhanced-ui.jsx";
+import Spatial3D from "../components/Spatial3D.jsx";
 
 const ACTIVITY_TYPES = [
-  { id: "study", label: "Study Session", icon: BookOpen, color: "blue", points: 10 },
-  { id: "practice", label: "Practice Problems", icon: Code, color: "purple", points: 15 },
-  { id: "revision", label: "Revision", icon: Target, color: "emerald", points: 10 },
-  { id: "project", label: "Project Work", icon: Zap, color: "amber", points: 20 },
-  { id: "reading", label: "Reading", icon: BookOpen, color: "cyan", points: 10 },
-  { id: "break", label: "Productive Break", icon: Coffee, color: "orange", points: 5 },
+  {
+    id: "study",
+    label: "Study Session",
+    icon: BookOpen,
+    points: 10,
+    selectedClass: "border-blue-500 bg-blue-500/15 text-blue-600 dark:text-blue-400",
+  },
+  {
+    id: "practice",
+    label: "Practice Problems",
+    icon: Code,
+    points: 15,
+    selectedClass: "border-purple-500 bg-purple-500/15 text-purple-600 dark:text-purple-400",
+  },
+  {
+    id: "revision",
+    label: "Revision",
+    icon: Target,
+    points: 10,
+    selectedClass: "border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+  },
+  {
+    id: "project",
+    label: "Project Work",
+    icon: Zap,
+    points: 20,
+    selectedClass: "border-amber-500 bg-amber-500/15 text-amber-600 dark:text-amber-400",
+  },
+  {
+    id: "reading",
+    label: "Reading",
+    icon: BookOpen,
+    points: 10,
+    selectedClass: "border-cyan-500 bg-cyan-500/15 text-cyan-600 dark:text-cyan-400",
+  },
+  {
+    id: "break",
+    label: "Productive Break",
+    icon: Coffee,
+    points: 5,
+    selectedClass: "border-orange-500 bg-orange-500/15 text-orange-600 dark:text-orange-400",
+  },
 ];
 
 export default function GrowthNew() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [showAddActivity, setShowAddActivity] = useState(false);
   const [newActivity, setNewActivity] = useState({
     type: "study",
@@ -49,299 +86,249 @@ export default function GrowthNew() {
   }, []);
 
   const loadData = () => {
-    api
+    return api
       .get("/growth")
       .then((res) => {
         setData(res.data);
-        // Check for streak milestones
         const streak = calculateStreak(res.data.heatmap || []);
         if ([7, 14, 30, 60, 100].includes(streak)) {
           setCelebrateStreak(true);
-          setTimeout(() => setCelebrateStreak(false), 5000);
+          setTimeout(() => setCelebrateStreak(false), 4500);
         }
       })
       .catch((err) => setError(err.response?.data?.detail || "Failed to load growth data"));
   };
 
   const handleAddActivity = async () => {
-    if (!newActivity.description.trim()) {
-      alert("Please enter a description for your activity");
-      return;
-    }
+    if (!newActivity.description.trim()) return;
+    setError("");
+    setNotice("");
 
     try {
-      // Post activity to backend
-      const response = await api.post("/growth/activity", {
+      await api.post("/growth/activity", {
         activity_type: newActivity.type,
-        title: newActivity.description,
-        duration: newActivity.duration,
-        occurred_on: new Date().toISOString().split('T')[0],
+        title: newActivity.description.trim(),
+        duration: Math.max(5, Number(newActivity.duration) || 30),
+        occurred_on: new Date().toISOString().split("T")[0],
       });
-      
-      console.log("Activity logged:", response.data);
-      
-      // Reset form
+
       setShowAddActivity(false);
       setNewActivity({ type: "study", duration: 30, description: "" });
-      
-      // Reload data to show new activity
+      setNotice("Activity logged to your growth timeline.");
       await loadData();
-      
-      // Show celebration for milestones
-      const newTotalDays = heatmap.filter(d => d.count > 0).length + 1;
-      if (newTotalDays % 7 === 0 || newTotalDays === 1 || newTotalDays === 10 || newTotalDays === 30) {
-        setCelebrateStreak(true);
-        setTimeout(() => setCelebrateStreak(false), 3000);
-      }
-      
     } catch (err) {
-      console.error("Failed to log activity:", err);
-      alert(err.response?.data?.detail || "Failed to log activity. Please try again.");
+      setError(err.response?.data?.detail || "Failed to log activity. Please try again.");
     }
   };
 
-  const getMotivationalQuote = () => {
-    const quotes = [
-      "Every expert was once a beginner. Keep going! 🚀",
-      "Small progress is still progress. You're doing great! ⭐",
-      "Your future self will thank you for today's effort! 💪",
-      "Consistency beats perfection. Keep showing up! 🔥",
-      "You're building something amazing, one day at a time! ✨",
-    ];
-    return quotes[Math.floor(Math.random() * quotes.length)];
-  };
-
-  if (error) return <ErrorState message={error} />;
-  if (!data) return (
-    <div className="space-y-6">
-      <LoadingSkeleton className="h-48" />
-      <LoadingSkeleton className="h-96" />
-    </div>
-  );
+  if (error && !data) return <ErrorState message={error} />;
+  if (!data) {
+    return (
+      <div className="space-y-6">
+        <LoadingSkeleton className="h-48" />
+        <LoadingSkeleton className="h-96" />
+      </div>
+    );
+  }
 
   const heatmap = data.heatmap || [];
   const weeklyActivity = heatmap.slice(-7);
   const currentStreak = calculateStreak(heatmap);
-  const totalActiveDays = heatmap.filter(d => d.count > 0).length;
+  const totalActiveDays = heatmap.filter((d) => d.count > 0).length;
   const completedGoals = data.completed_goals || [];
+  const recentActivities = data.recent_activities || [];
   const weeklyCount = data.weekly_activity || 0;
   const monthlyCount = data.monthly_activity || 0;
   const todayCount = heatmap.length > 0 ? heatmap[heatmap.length - 1].count : 0;
 
   return (
-    <motion.div
-      className="space-y-8"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-    >
-      {/* Celebration Overlay */}
+    <motion.div className="space-y-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      {error && <ErrorState message={error} />}
+      {notice && (
+        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-700 dark:text-emerald-300">
+          {notice}
+        </div>
+      )}
+
+      {/* Streak Milestone Celebration */}
       <AnimatePresence>
         {celebrateStreak && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setCelebrateStreak(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
           >
             <motion.div
-              initial={{ y: 50 }}
-              animate={{ y: 0 }}
-              className="relative rounded-3xl border border-amber-500/30 bg-gradient-to-br from-amber-500/20 via-white to-orange-500/20 p-12 text-center shadow-glow-lg dark:from-amber-500/10 dark:via-slate-800 dark:to-orange-500/10"
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              className="card max-w-md border-amber-500/30 p-10 text-center shadow-glow-lg"
             >
-              <motion.div
-                animate={{ rotate: [0, 10, -10, 10, 0] }}
-                transition={{ repeat: Infinity, duration: 2 }}
-              >
-                <Trophy className="mx-auto mb-4 h-20 w-20 text-amber-500" />
-              </motion.div>
-              <h2 className="mb-2 font-display text-4xl font-bold text-ink dark:text-slate-100">
-                {currentStreak} Day Streak! 🔥
-              </h2>
-              <p className="text-lg text-muted dark:text-slate-300">You're on fire! Keep it up!</p>
-              {currentStreak >= 30 && (
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.3 }}
-                  className="mt-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-6 py-2 text-white shadow-glow"
-                >
-                  <p className="font-semibold">🏆 Legend Status Unlocked!</p>
-                </motion.div>
-              )}
+              <Trophy className="mx-auto mb-4 h-16 w-16 text-amber-500" />
+              <h2 className="font-display text-3xl font-extrabold text-ink">{currentStreak} Day Streak</h2>
+              <p className="mt-2 text-sm text-muted">Consistent momentum is compounding in your favor.</p>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Motivational Banner */}
-      <AnimatePresence>
-        {showMotivation && todayCount === 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="relative overflow-hidden rounded-2xl border border-purple-500/30 bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-purple-500/10 p-6 dark:border-purple-500/20"
-          >
-            <button
-              onClick={() => setShowMotivation(false)}
-              className="absolute right-4 top-4 rounded-lg p-1 text-muted hover:bg-white/50 dark:hover:bg-slate-700"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <div className="flex items-center gap-4">
-              <Sparkles className="h-8 w-8 text-purple-500" />
-              <div>
-                <p className="font-semibold text-ink dark:text-slate-100">
-                  {getMotivationalQuote()}
-                </p>
-                <p className="text-sm text-muted dark:text-slate-400">
-                  Log your first activity today to keep your streak alive!
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      {/* Hero Section with Quick Add Button */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        <div className="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-white to-emerald-500/5 p-8 shadow-soft-lg dark:border-emerald-500/30 dark:from-emerald-500/5 dark:via-slate-800 dark:to-emerald-500/5">
-          <div className="relative z-10 flex items-start justify-between">
+      {/* Prompt Banner */}
+      {showMotivation && todayCount === 0 && (
+        <div className="relative flex items-center justify-between gap-4 rounded-2xl border border-accent/25 bg-accent/10 p-5">
+          <div className="flex items-center gap-3.5">
+            <Sparkles className="h-6 w-6 shrink-0 text-accent dark:text-teal-300" />
             <div>
-              <motion.div
-                initial={{ scale: 0.9 }}
-                animate={{ scale: 1 }}
-                className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-white px-4 py-2 shadow-soft dark:border-emerald-500/30 dark:bg-slate-800"
-              >
-                <TrendingUp className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-                <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">GROWTH JOURNEY</span>
-              </motion.div>
-              <h1 className="mb-3 font-display text-5xl font-bold leading-tight text-ink dark:text-slate-100">
-                Your Progress Timeline
-              </h1>
-              <p className="max-w-2xl text-lg text-muted dark:text-slate-300">
-                Track your learning consistency, celebrate achievements, and visualize your 
-                academic development over time.
-              </p>
+              <p className="text-sm font-semibold text-ink">Consistency compounds daily.</p>
+              <p className="text-xs text-muted">Log a study, practice, or revision session today to extend your streak.</p>
             </div>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setShowAddActivity(true)}
-              className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 font-semibold text-white shadow-glow transition-all hover:shadow-glow-lg"
-            >
-              <Plus className="h-5 w-5" />
-              <span className="hidden sm:inline">Log Activity</span>
-            </motion.button>
           </div>
-          <div className="absolute -right-12 -top-12 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
-          <div className="absolute -bottom-12 -left-12 h-64 w-64 rounded-full bg-teal-500/10 blur-3xl" />
+          <button
+            type="button"
+            onClick={() => setShowMotivation(false)}
+            className="rounded-lg p-1.5 text-muted hover:bg-canvas hover:text-ink"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
-      </motion.section>
+      )}
 
-      {/* Add Activity Modal */}
+      {/* Hero Section with 3D Milestone Emblem */}
+      <section className="glass-panel relative overflow-hidden p-7 sm:p-8">
+        <div className="pointer-events-none absolute -right-12 -top-12 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl" />
+        <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5">
+              <TrendingUp className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+                Growth Telemetry
+              </span>
+            </div>
+            <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+              Your Progress Timeline
+            </h1>
+            <p className="mt-3 max-w-2xl text-base text-muted sm:text-lg">
+              Track daily study consistency, milestone badges, and longitudinal learning velocity.
+            </p>
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => setShowAddActivity(true)}
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-glow transition-all hover:from-emerald-500 hover:to-teal-500"
+              >
+                <Plus className="h-4 w-4" />
+                Log Activity
+              </button>
+            </div>
+          </div>
+          <div className="relative flex flex-col items-center lg:col-span-4">
+            <div className="h-52 w-full max-w-[240px]">
+              <Spatial3D variant="trophy" className="h-full w-full" />
+            </div>
+            <span className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted">
+              3D Milestone Emblem · Interactive
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Log Activity Modal */}
       <AnimatePresence>
         {showAddActivity && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
             onClick={() => setShowAddActivity(false)}
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
+              exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg rounded-3xl border border-line bg-white p-8 shadow-soft-lg dark:border-slate-700 dark:bg-slate-800"
+              className="card w-full max-w-lg p-7 shadow-soft-lg"
             >
-              <div className="mb-6 flex items-center justify-between">
-                <h3 className="font-display text-2xl font-bold text-ink dark:text-slate-100">Log Today's Activity</h3>
+              <div className="mb-5 flex items-center justify-between">
+                <h3 className="font-display text-xl font-bold text-ink">Log Today&apos;s Activity</h3>
                 <button
+                  type="button"
                   onClick={() => setShowAddActivity(false)}
-                  className="rounded-xl p-2 text-muted transition-colors hover:bg-canvas dark:hover:bg-slate-700"
+                  className="rounded-lg p-1.5 text-muted hover:bg-canvas hover:text-ink"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               <div className="space-y-4">
-                {/* Activity Type */}
                 <div>
-                  <label className="mb-3 block text-sm font-medium text-ink dark:text-slate-100">Activity Type</label>
-                  <div className="grid grid-cols-2 gap-3">
+                  <label className="mb-2.5 block text-xs font-semibold uppercase tracking-wider text-muted">
+                    Activity Type
+                  </label>
+                  <div className="grid grid-cols-2 gap-2.5">
                     {ACTIVITY_TYPES.map((type) => {
                       const Icon = type.icon;
                       const isSelected = newActivity.type === type.id;
                       return (
-                        <motion.button
+                        <button
                           key={type.id}
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
+                          type="button"
                           onClick={() => setNewActivity({ ...newActivity, type: type.id })}
-                          className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-all ${
-                            isSelected
-                              ? `border-${type.color}-500 bg-${type.color}-50 dark:bg-${type.color}-500/10`
-                              : "border-line bg-white hover:bg-canvas dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-700"
+                          className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition-all ${
+                            isSelected ? type.selectedClass : "border-line bg-canvas/60 text-muted hover:text-ink"
                           }`}
                         >
-                          <Icon className={`h-5 w-5 ${isSelected ? `text-${type.color}-600` : "text-muted"}`} />
-                          <div className="flex-1">
-                            <p className={`text-sm font-medium ${isSelected ? "text-ink dark:text-slate-100" : "text-muted"}`}>
-                              {type.label}
-                            </p>
-                            <p className="text-xs text-muted dark:text-slate-400">+{type.points} points</p>
+                          <Icon className="h-4 w-4 shrink-0" />
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-xs font-semibold text-ink">{type.label}</p>
+                            <p className="font-mono text-[10px] text-muted">+{type.points} pts</p>
                           </div>
-                        </motion.button>
+                        </button>
                       );
                     })}
                   </div>
                 </div>
 
-                {/* Duration */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-ink dark:text-slate-100">
+                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
                     Duration (minutes)
                   </label>
                   <input
                     type="number"
                     value={newActivity.duration}
-                    onChange={(e) => setNewActivity({ ...newActivity, duration: parseInt(e.target.value) || 0 })}
+                    onChange={(e) => setNewActivity({ ...newActivity, duration: parseInt(e.target.value, 10) || 5 })}
                     min="5"
                     step="5"
-                    className="w-full rounded-xl border border-line bg-white px-4 py-3 text-ink transition-all focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    className="w-full rounded-xl border border-line bg-canvas px-4 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
                   />
                 </div>
 
-                {/* Description */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-ink dark:text-slate-100">
-                    What did you work on?
+                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
+                    Session Summary
                   </label>
                   <textarea
                     value={newActivity.description}
                     onChange={(e) => setNewActivity({ ...newActivity, description: e.target.value })}
-                    placeholder="e.g., Studied data structures chapter 5"
+                    placeholder="e.g., Implemented Dijkstra's algorithm and solved 4 graph problems"
                     rows={3}
-                    className="w-full rounded-xl border border-line bg-white px-4 py-3 text-ink transition-all focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    className="w-full rounded-xl border border-line bg-canvas px-4 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
                   />
                 </div>
 
-                {/* Buttons */}
-                <div className="flex gap-3 pt-4">
+                <div className="flex gap-3 pt-2">
                   <button
+                    type="button"
                     onClick={handleAddActivity}
                     disabled={!newActivity.description.trim()}
-                    className="flex-1 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 py-3 font-semibold text-white shadow-soft transition-all hover:shadow-glow disabled:opacity-50 disabled:hover:shadow-soft"
+                    className="flex-1 rounded-xl bg-accent py-2.5 text-sm font-semibold text-white hover:bg-accent-dark disabled:opacity-50"
                   >
-                    Log Activity
+                    Save Activity
                   </button>
                   <button
+                    type="button"
                     onClick={() => setShowAddActivity(false)}
-                    className="flex-1 rounded-xl border border-line bg-white py-3 font-medium text-muted transition-all hover:bg-canvas dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700"
+                    className="flex-1 rounded-xl border border-line bg-canvas py-2.5 text-sm font-semibold text-muted hover:text-ink"
                   >
                     Cancel
                   </button>
@@ -352,95 +339,66 @@ export default function GrowthNew() {
         )}
       </AnimatePresence>
 
-      {/* Stats Overview - Enhanced with Today's Progress */}
-      <div className="grid gap-6 md:grid-cols-4">
-        {/* Today's Activity */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="rounded-2xl border border-line bg-white p-6 shadow-soft dark:border-slate-700 dark:bg-slate-800"
-        >
+      {/* Stats */}
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="card p-6">
           <div className="flex items-center gap-4">
-            <div className={`rounded-xl p-3 text-white shadow-soft ${todayCount > 0 ? "bg-gradient-to-br from-emerald-500 to-teal-500" : "bg-slate-400"}`}>
-              <Clock className="h-8 w-8" />
+            <div className={`rounded-xl p-3 text-white ${todayCount > 0 ? "bg-emerald-500" : "bg-slate-500"}`}>
+              <Clock className="h-7 w-7" />
             </div>
             <div>
-              <p className="font-display text-4xl font-bold text-ink dark:text-slate-100">{todayCount}</p>
-              <p className="text-sm font-medium text-muted dark:text-slate-400">Today's Activity</p>
+              <p className="font-display text-4xl font-bold tabular-nums text-ink">{todayCount}</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted">Today&apos;s Logs</p>
             </div>
           </div>
-          {todayCount === 0 && (
-            <p className="mt-3 text-xs text-amber-600 dark:text-amber-400">👋 Log your first activity!</p>
-          )}
-        </motion.div>
+        </div>
 
-        {/* Streak */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-        >
-          <StreakCounter count={currentStreak} label="Day Streak" />
-        </motion.div>
+        <StreakCounter count={currentStreak} label="Day Streak" />
 
-        {/* Active Days */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/10 to-accent/5 p-6 shadow-soft dark:border-accent/30"
-        >
+        <div className="rounded-2xl border border-accent/25 bg-gradient-to-br from-accent/10 via-surface to-surface p-6 shadow-card">
           <div className="flex items-center gap-4">
-            <div className="rounded-xl bg-accent p-3 text-white shadow-soft dark:bg-accent/80">
-              <Calendar className="h-8 w-8" />
+            <div className="rounded-xl bg-accent p-3 text-white">
+              <Calendar className="h-7 w-7" />
             </div>
             <div>
-              <p className="font-display text-4xl font-bold text-ink dark:text-slate-100">{totalActiveDays}</p>
-              <p className="text-sm font-medium text-muted dark:text-slate-400">Active Days</p>
+              <p className="font-display text-4xl font-bold tabular-nums text-ink">{totalActiveDays}</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted">Active Days</p>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Completed Goals */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25 }}
-          className="rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-500/10 to-purple-500/5 p-6 shadow-soft dark:border-purple-500/30"
-        >
+        <div className="rounded-2xl border border-purple-500/25 bg-gradient-to-br from-purple-500/10 via-surface to-surface p-6 shadow-card">
           <div className="flex items-center gap-4">
-            <div className="rounded-xl bg-purple-500 p-3 text-white shadow-soft">
-              <CheckCircle className="h-8 w-8" />
+            <div className="rounded-xl bg-purple-500 p-3 text-white">
+              <CheckCircle className="h-7 w-7" />
             </div>
             <div>
-              <p className="font-display text-4xl font-bold text-ink dark:text-slate-100">{completedGoals.length}</p>
-              <p className="text-sm font-medium text-muted dark:text-slate-400">Goals Completed</p>
+              <p className="font-display text-4xl font-bold tabular-nums text-ink">{completedGoals.length}</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted">Goals Completed</p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Activity Calendar - Enhanced */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        className="overflow-hidden rounded-3xl border border-line bg-white p-8 shadow-soft dark:border-slate-700 dark:bg-slate-800"
-      >
-        <div className="mb-6 flex items-center justify-between">
+      {/* Activity Calendar */}
+      <section className="card p-6 sm:p-8">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-bold text-ink dark:text-slate-100">Activity Calendar</h2>
-            <p className="mt-1 text-sm text-muted dark:text-slate-400">Your learning activity over the past months</p>
+            <h2 className="font-display text-2xl font-bold text-ink">Activity Calendar</h2>
+            <p className="mt-1 text-xs text-muted">{data.note}</p>
           </div>
-          <div className="flex gap-2">
-            <div className="rounded-xl border border-emerald-500/20 bg-emerald-50 px-4 py-2 dark:border-emerald-500/30 dark:bg-emerald-500/10">
-              <p className="text-xs font-medium text-muted dark:text-slate-400">This Week</p>
-              <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{weeklyCount}</p>
+          <div className="flex gap-3">
+            <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-2">
+              <p className="text-[11px] font-medium text-muted">This Week</p>
+              <p className="font-display text-lg font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
+                {weeklyCount}
+              </p>
             </div>
-            <div className="rounded-xl border border-blue-500/20 bg-blue-50 px-4 py-2 dark:border-blue-500/30 dark:bg-blue-500/10">
-              <p className="text-xs font-medium text-muted dark:text-slate-400">This Month</p>
-              <p className="text-lg font-bold text-blue-600 dark:text-blue-400">{monthlyCount}</p>
+            <div className="rounded-xl border border-blue-500/25 bg-blue-500/10 px-4 py-2">
+              <p className="text-[11px] font-medium text-muted">This Month</p>
+              <p className="font-display text-lg font-bold tabular-nums text-blue-600 dark:text-blue-400">
+                {monthlyCount}
+              </p>
             </div>
           </div>
         </div>
@@ -449,131 +407,85 @@ export default function GrowthNew() {
           <EmptyState
             icon={Calendar}
             title="No activity yet"
-            description="Complete goals, take diagnostics, or interact with the mentor to build your activity history."
-            action={
-              <button
-                onClick={() => setShowAddActivity(true)}
-                className="rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white shadow-soft hover:bg-emerald-600"
-              >
-                Log Your First Activity
-              </button>
-            }
+            description="Complete goals, take diagnostics, or log study sessions to build your history."
           />
         ) : (
-          <div className="space-y-4">
-            {/* Weekly Summary - Enhanced */}
-            <div className="rounded-xl border border-line bg-canvas p-4 dark:border-slate-700 dark:bg-slate-900">
-              <h3 className="mb-3 text-sm font-semibold text-ink dark:text-slate-100">This Week</h3>
-              <div className="flex gap-2">
-                {weeklyActivity.map((day, i) => {
+          <div className="space-y-5">
+            {/* Last 7 Days */}
+            <div className="rounded-2xl border border-line bg-canvas/70 p-4">
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Past 7 Days</h3>
+              <div className="grid grid-cols-7 gap-2">
+                {weeklyActivity.map((day) => {
                   const intensity = Math.min(day.count / 5, 1);
-                  const bgColor = day.count === 0 
-                    ? "bg-slate-200 dark:bg-slate-700" 
-                    : `rgba(16, 185, 129, ${0.3 + intensity * 0.7})`;
                   return (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.4 + i * 0.05 }}
-                      whileHover={{ scale: 1.15, zIndex: 10 }}
-                      className="group relative flex-1"
-                    >
+                    <div key={day.date} className="flex flex-col items-center gap-1.5">
                       <div
-                        className={`aspect-square w-full rounded-lg transition-all group-hover:shadow-glow ${day.count === 0 ? "bg-slate-200 dark:bg-slate-700" : ""}`}
+                        className={`aspect-square w-full max-w-[48px] rounded-xl transition-transform hover:scale-105 ${
+                          day.count === 0 ? "bg-slate-200 dark:bg-slate-800" : ""
+                        }`}
                         style={{
-                          backgroundColor: day.count === 0 ? undefined : bgColor,
+                          backgroundColor: day.count > 0 ? `rgba(16, 185, 129, ${0.35 + intensity * 0.65})` : undefined,
                         }}
+                        title={`${day.date}: ${day.count} activities`}
                       />
-                      <div className="absolute -bottom-10 left-1/2 z-20 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-xs text-white shadow-soft group-hover:block dark:bg-slate-700">
-                        <p className="font-medium">{new Date(day.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</p>
-                        <p className="text-emerald-300">{day.count} {day.count === 1 ? 'activity' : 'activities'}</p>
-                      </div>
-                    </motion.div>
+                      <span className="font-mono text-[10px] text-muted">
+                        {new Date(`${day.date}T00:00:00`).toLocaleDateString("en-US", { weekday: "short" })}
+                      </span>
+                    </div>
                   );
                 })}
-              </div>
-              <div className="mt-6 flex justify-between text-xs text-muted dark:text-slate-400">
-                {weeklyActivity.map((day, i) => (
-                  <span key={i} className="flex-1 text-center font-medium">
-                    {new Date(day.date).toLocaleDateString('en-US', { weekday: 'short' })}
-                  </span>
-                ))}
               </div>
             </div>
 
-            {/* Full Calendar Heatmap - Enhanced for Dark Mode */}
-            <div className="rounded-xl border border-line bg-canvas p-4 dark:border-slate-700 dark:bg-slate-900">
-              <h3 className="mb-3 text-sm font-semibold text-ink dark:text-slate-100">Last 90 Days</h3>
-              <div className="flex flex-wrap gap-1.5">
-                {heatmap.slice(-90).map((day, i) => {
-                  const intensity = Math.min(day.count / 5, 1);
-                  return (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.5 + i * 0.001 }}
-                      whileHover={{ scale: 1.3 }}
-                      className="group relative cursor-pointer"
-                      title={`${day.date}: ${day.count} activities`}
-                    >
-                      <div
-                        className="h-3 w-3 rounded transition-all group-hover:shadow-glow"
-                        style={{
-                          backgroundColor: day.count === 0 
-                            ? "rgb(148, 163, 184)" // slate-400 for dark mode visibility
-                            : `rgba(16, 185, 129, ${0.3 + intensity * 0.7})`,
-                        }}
-                      />
-                    </motion.div>
-                  );
-                })}
+            {/* 120-Day Contribution Grid */}
+            <div className="rounded-2xl border border-line bg-canvas/70 p-4">
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">120-Day Contribution Matrix</h3>
+                <span className="font-mono text-xs text-muted">{totalActiveDays} active days</span>
               </div>
-              <div className="mt-4 flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs text-muted dark:text-slate-400">
-                  <span>Less</span>
-                  {[0, 0.25, 0.5, 0.75, 1].map((intensity, i) => (
-                    <div
-                      key={i}
-                      className="h-3 w-3 rounded"
-                      style={{
-                        backgroundColor: intensity === 0 
-                          ? "rgb(148, 163, 184)" 
-                          : `rgba(16, 185, 129, ${0.3 + intensity * 0.7})`,
-                      }}
-                    />
-                  ))}
-                  <span>More</span>
+              <div className="overflow-x-auto pb-2">
+                <div className="inline-flex gap-1.5">
+                  {Array.from({ length: Math.ceil(heatmap.length / 7) }).map((_, weekIdx) => {
+                    const week = heatmap.slice(weekIdx * 7, weekIdx * 7 + 7);
+                    return (
+                      <div key={weekIdx} className="flex flex-col gap-1.5">
+                        {week.map((day) => {
+                          const intensity = Math.min(day.count / 5, 1);
+                          return (
+                            <div
+                              key={day.date}
+                              className={`h-3 w-3 rounded-[3px] transition-all hover:ring-2 hover:ring-emerald-400 ${
+                                day.count === 0 ? "bg-slate-200 dark:bg-slate-800" : ""
+                              }`}
+                              style={{
+                                backgroundColor:
+                                  day.count > 0 ? `rgba(16, 185, 129, ${0.35 + intensity * 0.65})` : undefined,
+                              }}
+                              title={`${day.date}: ${day.count} ${day.count === 1 ? "activity" : "activities"}`}
+                            />
+                          );
+                        })}
+                      </div>
+                    );
+                  })}
                 </div>
-                <button
-                  onClick={() => setShowAddActivity(true)}
-                  className="rounded-lg bg-emerald-500 px-4 py-1.5 text-xs font-semibold text-white transition-all hover:bg-emerald-600 hover:shadow-glow"
-                >
-                  + Add Today
-                </button>
               </div>
             </div>
           </div>
         )}
-      </motion.section>
+      </section>
 
       {/* Achievements */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6 }}
-      >
-        <div className="mb-6">
-          <h2 className="font-display text-2xl font-bold text-ink">Achievements</h2>
-          <p className="mt-1 text-sm text-muted">Milestones earned through consistent learning</p>
+      <section>
+        <div className="mb-5">
+          <h2 className="font-display text-2xl font-bold text-ink">Milestones &amp; Achievements</h2>
+          <p className="mt-1 text-sm text-muted">Unlocked through sustained academic effort</p>
         </div>
-
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           <AchievementBadge
             icon={Flame}
             title="Week Warrior"
-            description="Maintained 7 consecutive days of learning"
+            description="Maintain 7 consecutive days of learning"
             earned={currentStreak >= 7}
             progress={Math.min((currentStreak / 7) * 100, 100)}
             color="rose"
@@ -581,7 +493,7 @@ export default function GrowthNew() {
           <AchievementBadge
             icon={Target}
             title="Goal Achiever"
-            description="Completed your first learning goal"
+            description="Complete your first learning goal"
             earned={completedGoals.length >= 1}
             progress={completedGoals.length >= 1 ? 100 : 0}
             color="emerald"
@@ -589,7 +501,7 @@ export default function GrowthNew() {
           <AchievementBadge
             icon={Activity}
             title="Active Learner"
-            description="Recorded 30 days of activity"
+            description="Record 30 active learning days"
             earned={totalActiveDays >= 30}
             progress={Math.min((totalActiveDays / 30) * 100, 100)}
             color="blue"
@@ -597,7 +509,7 @@ export default function GrowthNew() {
           <AchievementBadge
             icon={CheckCircle}
             title="Goal Master"
-            description="Completed 5 learning goals"
+            description="Complete 5 learning goals"
             earned={completedGoals.length >= 5}
             progress={Math.min((completedGoals.length / 5) * 100, 100)}
             color="purple"
@@ -605,7 +517,7 @@ export default function GrowthNew() {
           <AchievementBadge
             icon={Zap}
             title="Consistency Champion"
-            description="Maintained a 30-day streak"
+            description="Maintain a 30-day learning streak"
             earned={currentStreak >= 30}
             progress={Math.min((currentStreak / 30) * 100, 100)}
             color="amber"
@@ -613,46 +525,41 @@ export default function GrowthNew() {
           <AchievementBadge
             icon={Award}
             title="Elite Performer"
-            description="Reached 50+ active days"
+            description="Reach 50+ active days"
             earned={totalActiveDays >= 50}
             progress={Math.min((totalActiveDays / 50) * 100, 100)}
             color="accent"
           />
         </div>
-      </motion.section>
+      </section>
 
-      {/* Recent Activities - Hide section for now since API doesn't return this */}
-      {false && (
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7 }}
-          className="overflow-hidden rounded-3xl border border-line bg-white p-8 shadow-soft"
-        >
-          <h2 className="mb-6 font-display text-2xl font-bold text-ink">Recent Activity</h2>
-          <div className="space-y-4">
-            {data.recent_activities.map((activity, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.8 + i * 0.05 }}
-                className="flex items-start gap-4 rounded-xl border border-line bg-canvas p-4 transition-all hover:border-accent/30 hover:bg-white"
+      {/* Recent Activities */}
+      {recentActivities.length > 0 && (
+        <section className="card p-6 sm:p-8">
+          <h2 className="mb-5 font-display text-xl font-bold text-ink">Recent Activities</h2>
+          <div className="space-y-3">
+            {recentActivities.map((act) => (
+              <div
+                key={act.id}
+                className="flex items-center justify-between gap-4 rounded-xl border border-line bg-canvas/70 px-4 py-3"
               >
-                <div className="rounded-lg bg-accent/10 p-2">
-                  <Activity className="h-5 w-5 text-accent" />
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="rounded-lg bg-accent/15 p-2 text-accent dark:text-teal-300">
+                    <Activity className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-ink">{act.title}</p>
+                    <p className="text-xs text-muted">
+                      {act.activity_type.replaceAll("_", " ")}
+                      {act.description ? ` · ${act.description}` : ""}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex-1">
-                  <p className="font-medium text-ink">{activity.activity_type.replaceAll("_", " ")}</p>
-                  <p className="mt-1 text-sm text-muted">{activity.description || "No description"}</p>
-                </div>
-                <span className="text-xs text-muted">
-                  {new Date(activity.created_at).toLocaleDateString()}
-                </span>
-              </motion.div>
+                <span className="shrink-0 font-mono text-xs text-muted">{act.occurred_on}</span>
+              </div>
             ))}
           </div>
-        </motion.section>
+        </section>
       )}
     </motion.div>
   );
@@ -660,14 +567,16 @@ export default function GrowthNew() {
 
 function calculateStreak(heatmap) {
   if (!heatmap || heatmap.length === 0) return 0;
-  
+  const sorted = [...heatmap].sort((a, b) => (a.date < b.date ? 1 : -1));
+  let idx = 0;
+  // If today has no logged entry yet, continue counting streak from yesterday
+  if (sorted[0].count === 0) {
+    idx = 1;
+  }
   let streak = 0;
-  const sorted = [...heatmap].sort((a, b) => new Date(b.date) - new Date(a.date));
-  
-  for (const day of sorted) {
-    if (day.count > 0) streak++;
+  for (; idx < sorted.length; idx++) {
+    if (sorted[idx].count > 0) streak++;
     else break;
   }
-  
   return streak;
 }

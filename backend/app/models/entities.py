@@ -52,6 +52,11 @@ class User(Base):
     full_name: Mapped[str] = mapped_column(String(200), nullable=False)
     role_id: Mapped[int] = mapped_column(ForeignKey("roles.id"), nullable=False, index=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    is_approved: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)
+    approval_status: Mapped[str] = mapped_column(String(20), default="pending", nullable=False)  # pending, approved, rejected
+    approved_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime)
+    rejection_reason: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     role = relationship("Role")
     student = relationship("Student", back_populates="user", uselist=False)
@@ -80,6 +85,8 @@ class StudentProfile(Base):
     career_path_id: Mapped[int | None] = mapped_column(ForeignKey("career_paths.id"))
     bio: Mapped[str | None] = mapped_column(Text)
     personal_goals_text: Mapped[str | None] = mapped_column(Text)
+    profile_picture_url: Mapped[str | None] = mapped_column(String(500))
+    rank_visibility: Mapped[bool] = mapped_column(Boolean, default=False)
     student = relationship("Student", back_populates="profile")
     career_path = relationship("CareerPath")
 
@@ -211,6 +218,7 @@ class StudentGoal(Base):
     description: Mapped[str | None] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(30), default="active")
     deadline: Mapped[date | None] = mapped_column(Date)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     tasks = relationship("GoalTask", back_populates="goal", cascade="all, delete-orphan")
 
@@ -332,3 +340,100 @@ class ImportBatch(Base):
     status: Mapped[str] = mapped_column(String(30), nullable=False)
     row_counts: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class StudentMentorConfig(Base):
+    __tablename__ = "student_mentor_configs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), unique=True, nullable=False, index=True)
+    provider: Mapped[str] = mapped_column(String(40), default="local", nullable=False)
+    base_url: Mapped[str] = mapped_column(String(300), default="https://api.openai.com/v1", nullable=False)
+    model_name: Mapped[str] = mapped_column(String(120), default="gpt-4o-mini", nullable=False)
+    api_key: Mapped[str | None] = mapped_column(String(500))
+    persona: Mapped[str] = mapped_column(String(40), default="career_strategist", nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), onupdate=func.now())
+
+
+class FacultyIntervention(Base):
+    __tablename__ = "faculty_interventions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), nullable=False, index=True)
+    faculty_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    playbook_type: Mapped[str] = mapped_column(String(60), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    priority: Mapped[str] = mapped_column(String(20), default="high", nullable=False)
+    notes: Mapped[str | None] = mapped_column(Text)
+    action_plan: Mapped[str | None] = mapped_column(Text)
+    baseline_percentage: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    status: Mapped[str] = mapped_column(String(30), default="open", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class Competition(Base):
+    __tablename__ = "competitions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slug: Mapped[str] = mapped_column(String(80), unique=True, nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    subtitle: Mapped[str] = mapped_column(String(300), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    category: Mapped[str] = mapped_column(String(50), nullable=False)
+    metric_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    target_value: Mapped[int] = mapped_column(Integer, nullable=False)
+    reward_xp: Mapped[int] = mapped_column(Integer, nullable=False)
+    badge_code: Mapped[str] = mapped_column(String(60), nullable=False)
+    difficulty: Mapped[str] = mapped_column(String(30), default="standard", nullable=False)
+    end_date: Mapped[date | None] = mapped_column(Date)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+
+class CompetitionParticipant(Base):
+    __tablename__ = "competition_participants"
+    __table_args__ = (UniqueConstraint("competition_id", "student_id"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    competition_id: Mapped[int] = mapped_column(ForeignKey("competitions.id"), nullable=False, index=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), nullable=False, index=True)
+    claimed: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    joined_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    claimed_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class RewardItem(Base):
+    __tablename__ = "reward_items"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slug: Mapped[str] = mapped_column(String(80), unique=True, nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    category: Mapped[str] = mapped_column(String(50), nullable=False)
+    cost_xp: Mapped[int] = mapped_column(Integer, nullable=False)
+    icon_name: Mapped[str] = mapped_column(String(50), default="gift", nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+
+class RewardRedemption(Base):
+    __tablename__ = "reward_redemptions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), nullable=False, index=True)
+    reward_id: Mapped[int] = mapped_column(ForeignKey("reward_items.id"), nullable=False, index=True)
+    cost_xp: Mapped[int] = mapped_column(Integer, nullable=False)
+    voucher_code: Mapped[str] = mapped_column(String(40), nullable=False)
+    status: Mapped[str] = mapped_column(String(30), default="unlocked", nullable=False)
+    redeemed_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class StudentBadge(Base):
+    __tablename__ = "student_badges"
+    __table_args__ = (UniqueConstraint("student_id", "badge_code"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), nullable=False, index=True)
+    badge_code: Mapped[str] = mapped_column(String(60), nullable=False)
+    title: Mapped[str] = mapped_column(String(120), nullable=False)
+    tier: Mapped[str] = mapped_column(String(30), default="silver", nullable=False)
+    earned_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

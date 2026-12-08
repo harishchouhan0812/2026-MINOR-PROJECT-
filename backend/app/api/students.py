@@ -30,6 +30,7 @@ def serialize_student(db: Session, student: Student) -> dict:
         "personal_goals_text": profile.personal_goals_text if profile else None,
         "career_path_id": profile.career_path_id if profile else None,
         "career_path": profile.career_path.name if profile and profile.career_path else None,
+        "profile_picture_url": profile.profile_picture_url if profile else None,
         "subjects": [{"id": item.id, "code": item.code, "name": item.name} for item in enrollments],
         "skills": [
             {
@@ -101,5 +102,3 @@ def read_student(
     data.pop("bio", None)
     data.pop("personal_goals_text", None)
     return data
-
-

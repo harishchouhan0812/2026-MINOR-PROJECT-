@@ -1,79 +1,58 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --color-ink: #1e293b;
-    --color-muted: #64748b;
-    --color-line: #e2e8f0;
-    --color-canvas: #f8fafc;
-    --color-bg: #ffffff;
+    --color-ink-rgb: 15 23 42;
+    --color-muted-rgb: 100 116 139;
+    --color-line-rgb: 226 232 240;
+    --color-canvas-rgb: 244 247 251;
+    --color-surface-rgb: 255 255 255;
   }
 
   .dark {
-    --color-ink: #f1f5f9;
-    --color-muted: #94a3b8;
-    --color-line: #334155;
-    --color-canvas: #1e293b;
-    --color-bg: #0f172a;
+    --color-ink-rgb: 241 245 249;
+    --color-muted-rgb: 148 163 184;
+    --color-line-rgb: 30 41 59;
+    --color-canvas-rgb: 6 10 20;
+    --color-surface-rgb: 13 19 34;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
-    @apply bg-bg text-ink transition-colors duration-300;
+    @apply bg-canvas text-ink transition-colors duration-300;
     margin: 0;
     min-height: 100vh;
-    font-family: 'Inter', 'IBM Plex Sans', 'Segoe UI', sans-serif;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-line bg-white dark:bg-slate-800 dark:border-slate-700 shadow-soft;
+    @apply rounded-2xl border border-line bg-surface shadow-card transition-colors duration-200;
   }
-  
-  /* Improved shadows */
-  .shadow-soft {
-    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+
+  .glass-panel {
+    @apply rounded-3xl border border-slate-200/80 bg-white/85 backdrop-blur-xl shadow-soft-lg dark:border-white/10 dark:bg-slate-900/75;
   }
-  
-  .shadow-soft-lg {
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  .spatial-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
-  
-  .shadow-glow {
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
-  }
-  
-  .shadow-glow-lg {
-    box-shadow: 0 0 25px rgba(59, 130, 246, 0.5);
-  }
-  
-  /* Dark mode backgrounds */
-  .dark .bg-white {
-    @apply bg-slate-800;
-  }
-  
-  .dark .bg-canvas {
-    @apply bg-slate-900;
-  }
-  
-  .dark .bg-bg {
-    @apply bg-slate-950;
-  }
-  
-  .dark .border-line {
-    @apply border-slate-700;
-  }
-  
-  /* Dark mode text */
-  .dark .text-ink {
-    @apply text-slate-100;
-  }
-  
-  .dark .text-muted {
-    @apply text-slate-400;
+
+  .dark .spatial-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
   }
 }

@@ -1,52 +1,53 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { TrendingUp, TrendingDown, Minus, Sparkles, Target, Award, Zap, Flame } from "lucide-react";
+import { motion } from "framer-motion";
+import { TrendingUp, TrendingDown, Minus, Sparkles, Award, Flame } from "lucide-react";
 
-// Animated Metric Card with Visual Identity
 export function EnhancedMetricCard({ label, value, hint, trend, icon: Icon, color = "accent" }) {
   const colorClasses = {
-    accent: "from-accent/10 to-accent/5 border-accent/20",
-    primary: "from-primary-500/10 to-primary-500/5 border-primary-500/20",
-    amber: "from-amber-500/10 to-amber-500/5 border-amber-500/20",
-    emerald: "from-emerald-500/10 to-emerald-500/5 border-emerald-500/20",
+    accent: "from-teal-500/10 via-surface to-surface border-teal-500/20 dark:from-teal-500/15",
+    primary: "from-cyan-500/10 via-surface to-surface border-cyan-500/20 dark:from-cyan-500/15",
+    amber: "from-amber-500/10 via-surface to-surface border-amber-500/20 dark:from-amber-500/15",
+    emerald: "from-emerald-500/10 via-surface to-surface border-emerald-500/20 dark:from-emerald-500/15",
   };
 
   const iconColorClasses = {
-    accent: "text-accent",
-    primary: "text-primary-500",
-    amber: "text-amber-500",
-    emerald: "text-emerald-500",
+    accent: "text-teal-600 dark:text-teal-400 bg-teal-500/10 border-teal-500/20",
+    primary: "text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
+    amber: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
+    emerald: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      whileHover={{ y: -3, transition: { duration: 0.2 } }}
       className="group relative overflow-hidden"
     >
-      <div className={`relative rounded-2xl border bg-gradient-to-br p-6 shadow-soft transition-all duration-300 group-hover:shadow-soft-lg ${colorClasses[color]}`}>
-        <div className="flex items-start justify-between">
-          <div className="flex-1">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted">{label}</p>
+      <div
+        className={`relative rounded-2xl border bg-gradient-to-br p-6 shadow-card transition-all duration-300 group-hover:shadow-soft-lg ${colorClasses[color] || colorClasses.accent}`}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{label}</p>
             <div className="mt-3 flex items-baseline gap-2">
-              <motion.p 
-                className="font-display text-4xl font-bold text-ink"
-                initial={{ scale: 0.8 }}
+              <motion.p
+                className="font-display text-4xl font-bold tracking-tight tabular-nums text-ink"
+                initial={{ scale: 0.92 }}
                 animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 200 }}
+                transition={{ type: "spring", stiffness: 220 }}
               >
                 {value ?? "—"}
               </motion.p>
-              {trend && <TrendIndicator value={trend} />}
+              {trend !== undefined && trend !== null && <TrendIndicator value={trend} />}
             </div>
-            {hint && <p className="mt-2 text-sm text-muted">{hint}</p>}
+            {hint && <p className="mt-2 text-xs font-medium text-muted">{hint}</p>}
           </div>
           {Icon && (
             <motion.div
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              className={`rounded-xl bg-white p-3 shadow-soft ${iconColorClasses[color]}`}
+              whileHover={{ scale: 1.08, rotate: 4 }}
+              className={`rounded-xl border p-3 ${iconColorClasses[color] || iconColorClasses.accent}`}
             >
-              <Icon className="h-6 w-6" />
+              <Icon className="h-5 w-5" />
             </motion.div>
           )}
         </div>
@@ -55,59 +56,58 @@ export function EnhancedMetricCard({ label, value, hint, trend, icon: Icon, colo
   );
 }
 
-// Trend Indicator
 function TrendIndicator({ value }) {
   if (value > 0) {
     return (
-      <span className="flex items-center gap-1 text-sm font-medium text-emerald-600">
-        <TrendingUp className="h-4 w-4" />
+      <span className="flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+        <TrendingUp className="h-3.5 w-3.5" />
         +{value}%
       </span>
     );
   }
   if (value < 0) {
     return (
-      <span className="flex items-center gap-1 text-sm font-medium text-red-600">
-        <TrendingDown className="h-4 w-4" />
+      <span className="flex items-center gap-1 text-xs font-semibold text-red-600 dark:text-red-400">
+        <TrendingDown className="h-3.5 w-3.5" />
         {value}%
       </span>
     );
   }
   return (
-    <span className="flex items-center gap-1 text-sm font-medium text-muted">
-      <Minus className="h-4 w-4" />
+    <span className="flex items-center gap-1 text-xs font-medium text-muted">
+      <Minus className="h-3.5 w-3.5" />
       {value}%
     </span>
   );
 }
 
-// Interactive Progress Ring
-export function ProgressRing({ value, size = 120, strokeWidth = 8, label, sublabel }) {
+export function ProgressRing({ value, size = 140, strokeWidth = 10, label, sublabel }) {
+  const safeVal = Math.max(0, Math.min(100, Number(value) || 0));
   const radius = (size - strokeWidth) / 2;
   const circumference = radius * 2 * Math.PI;
-  const offset = circumference - (value / 100) * circumference;
+  const offset = circumference - (safeVal / 100) * circumference;
 
   const getColor = (val) => {
     if (val >= 80) return "#10b981";
-    if (val >= 60) return "#0f766e";
+    if (val >= 60) return "#14b8a6";
     if (val >= 40) return "#f59e0b";
     return "#ef4444";
   };
 
   return (
-    <motion.div 
+    <motion.div
       className="relative flex flex-col items-center gap-3"
-      initial={{ opacity: 0, scale: 0.8 }}
+      initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ type: "spring", stiffness: 200 }}
     >
       <div className="relative" style={{ width: size, height: size }}>
-        <svg className="rotate-[-90deg] transform" width={size} height={size}>
+        <svg className="-rotate-90 transform" width={size} height={size}>
           <circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
-            stroke="#E4E9EF"
+            className="stroke-slate-200 dark:stroke-slate-800"
             strokeWidth={strokeWidth}
             fill="none"
           />
@@ -115,30 +115,23 @@ export function ProgressRing({ value, size = 120, strokeWidth = 8, label, sublab
             cx={size / 2}
             cy={size / 2}
             r={radius}
-            stroke={getColor(value)}
+            stroke={getColor(safeVal)}
             strokeWidth={strokeWidth}
             fill="none"
             strokeLinecap="round"
             strokeDasharray={circumference}
             initial={{ strokeDashoffset: circumference }}
             animate={{ strokeDashoffset: offset }}
-            transition={{ duration: 1, ease: "easeInOut" }}
+            transition={{ duration: 1, ease: "easeOut" }}
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <motion.span 
-            className="font-display text-2xl font-bold text-ink"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-          >
-            {value}%
-          </motion.span>
+          <span className="font-display text-3xl font-bold tabular-nums text-ink">{safeVal}%</span>
         </div>
       </div>
       {label && (
         <div className="text-center">
-          <p className="text-sm font-medium text-ink">{label}</p>
+          <p className="text-sm font-semibold text-ink">{label}</p>
           {sublabel && <p className="text-xs text-muted">{sublabel}</p>}
         </div>
       )}
@@ -146,125 +139,139 @@ export function ProgressRing({ value, size = 120, strokeWidth = 8, label, sublab
   );
 }
 
-// Interactive Insight Card
 export function InteractiveInsightCard({ insight, onExpand }) {
   const categoryColors = {
-    academic_performance_gap: { bg: "from-amber-500/10 to-amber-500/5", border: "border-amber-500/20", badge: "bg-amber-100 text-amber-800" },
-    performance_decline: { bg: "from-red-500/10 to-red-500/5", border: "border-red-500/20", badge: "bg-red-100 text-red-800" },
-    theory_practical_gap: { bg: "from-blue-500/10 to-blue-500/5", border: "border-blue-500/20", badge: "bg-blue-100 text-blue-800" },
-    topic_learning_gap: { bg: "from-purple-500/10 to-purple-500/5", border: "border-purple-500/20", badge: "bg-purple-100 text-purple-800" },
-    consistency_gap: { bg: "from-orange-500/10 to-orange-500/5", border: "border-orange-500/20", badge: "bg-orange-100 text-orange-800" },
-    career_skill_gap: { bg: "from-cyan-500/10 to-cyan-500/5", border: "border-cyan-500/20", badge: "bg-cyan-100 text-cyan-800" },
+    academic_performance_gap: {
+      bg: "from-amber-500/10 via-surface to-surface",
+      border: "border-amber-500/25",
+      badge: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+    },
+    performance_decline: {
+      bg: "from-red-500/10 via-surface to-surface",
+      border: "border-red-500/25",
+      badge: "bg-red-500/15 text-red-700 dark:text-red-300",
+    },
+    theory_practical_gap: {
+      bg: "from-blue-500/10 via-surface to-surface",
+      border: "border-blue-500/25",
+      badge: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
+    },
+    topic_learning_gap: {
+      bg: "from-purple-500/10 via-surface to-surface",
+      border: "border-purple-500/25",
+      badge: "bg-purple-500/15 text-purple-700 dark:text-purple-300",
+    },
+    consistency_gap: {
+      bg: "from-orange-500/10 via-surface to-surface",
+      border: "border-orange-500/25",
+      badge: "bg-orange-500/15 text-orange-700 dark:text-orange-300",
+    },
+    career_skill_gap: {
+      bg: "from-cyan-500/10 via-surface to-surface",
+      border: "border-cyan-500/25",
+      badge: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300",
+    },
   };
 
   const colors = categoryColors[insight.category] || categoryColors.academic_performance_gap;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
+    <motion.button
+      type="button"
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -4, scale: 1.01 }}
-      className="group cursor-pointer"
+      whileHover={{ y: -3 }}
       onClick={onExpand}
+      className="group w-full text-left"
     >
-      <div className={`relative overflow-hidden rounded-2xl border bg-gradient-to-br p-6 shadow-soft transition-all duration-300 group-hover:shadow-soft-lg ${colors.bg} ${colors.border}`}>
+      <div
+        className={`relative overflow-hidden rounded-2xl border bg-gradient-to-br p-6 shadow-card transition-all duration-300 group-hover:shadow-soft-lg ${colors.bg} ${colors.border}`}
+      >
         <div className="flex items-start gap-4">
-          <motion.div
-            whileHover={{ rotate: 360 }}
-            transition={{ duration: 0.5 }}
-            className="rounded-xl bg-white p-3 shadow-soft"
-          >
-            <Sparkles className="h-5 w-5 text-accent" />
-          </motion.div>
-          <div className="flex-1">
+          <div className="rounded-xl border border-line bg-canvas p-3">
+            <Sparkles className="h-5 w-5 text-accent dark:text-teal-400" />
+          </div>
+          <div className="min-w-0 flex-1">
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className={`rounded-full px-3 py-1 text-xs font-medium ${colors.badge}`}>
+              <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${colors.badge}`}>
                 {insight.category.replaceAll("_", " ")}
               </span>
-              <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-muted shadow-soft">
+              <span className="rounded-full border border-line bg-canvas px-2.5 py-1 text-[11px] font-medium text-muted">
                 {insight.confidence} evidence
               </span>
-              <span className={`rounded-full px-3 py-1 text-xs font-medium ${
-                insight.priority === "high" ? "bg-red-100 text-red-800" :
-                insight.priority === "medium" ? "bg-amber-100 text-amber-800" :
-                "bg-gray-100 text-gray-800"
-              }`}>
-                {insight.priority} priority
+              <span
+                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase ${
+                  insight.priority === "high"
+                    ? "bg-red-500/15 text-red-700 dark:text-red-300"
+                    : insight.priority === "medium"
+                    ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                    : "bg-slate-500/15 text-slate-700 dark:text-slate-300"
+                }`}
+              >
+                {insight.priority}
               </span>
             </div>
-            <h3 className="font-display text-xl font-bold text-ink">{insight.title}</h3>
-            <p className="mt-2 leading-relaxed text-muted">{insight.explanation}</p>
-            <div className="mt-4 flex items-center gap-2 text-sm font-medium text-accent">
-              <span>Explore details</span>
-              <motion.span
-                animate={{ x: [0, 4, 0] }}
-                transition={{ repeat: Infinity, duration: 1.5 }}
-              >
-                →
-              </motion.span>
+            <h3 className="font-display text-lg font-bold text-ink">{insight.title}</h3>
+            <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{insight.explanation}</p>
+            <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-accent dark:text-teal-400">
+              <span>Inspect evidence</span>
+              <span className="transition-transform group-hover:translate-x-1">→</span>
             </div>
           </div>
         </div>
       </div>
-    </motion.div>
+    </motion.button>
   );
 }
 
-// Enhanced 3D Achievement Badge
 export function AchievementBadge({ title, description, icon: Icon = Award, earned = false, progress = 0, color = "accent" }) {
   const colorClasses = {
     accent: {
-      bg: "from-teal-500/20 to-teal-600/10",
+      bg: "from-teal-500/15 via-surface to-surface",
       icon: "bg-gradient-to-br from-teal-500 to-teal-600",
-      border: "border-teal-500/30",
-      text: "text-teal-700",
+      border: "border-teal-500/35",
+      text: "text-teal-700 dark:text-teal-300",
       progress: "bg-teal-500",
-      glow: "shadow-teal-500/30",
       checkmark: "bg-teal-500",
     },
     purple: {
-      bg: "from-purple-500/20 to-purple-600/10",
+      bg: "from-purple-500/15 via-surface to-surface",
       icon: "bg-gradient-to-br from-purple-500 to-purple-600",
-      border: "border-purple-500/30",
-      text: "text-purple-700",
+      border: "border-purple-500/35",
+      text: "text-purple-700 dark:text-purple-300",
       progress: "bg-purple-500",
-      glow: "shadow-purple-500/30",
       checkmark: "bg-purple-500",
     },
     amber: {
-      bg: "from-amber-500/20 to-amber-600/10",
+      bg: "from-amber-500/15 via-surface to-surface",
       icon: "bg-gradient-to-br from-amber-500 to-amber-600",
-      border: "border-amber-500/30",
-      text: "text-amber-700",
+      border: "border-amber-500/35",
+      text: "text-amber-700 dark:text-amber-300",
       progress: "bg-amber-500",
-      glow: "shadow-amber-500/30",
       checkmark: "bg-amber-500",
     },
     emerald: {
-      bg: "from-emerald-500/20 to-emerald-600/10",
+      bg: "from-emerald-500/15 via-surface to-surface",
       icon: "bg-gradient-to-br from-emerald-500 to-emerald-600",
-      border: "border-emerald-500/30",
-      text: "text-emerald-700",
+      border: "border-emerald-500/35",
+      text: "text-emerald-700 dark:text-emerald-300",
       progress: "bg-emerald-500",
-      glow: "shadow-emerald-500/30",
       checkmark: "bg-emerald-500",
     },
     blue: {
-      bg: "from-blue-500/20 to-blue-600/10",
+      bg: "from-blue-500/15 via-surface to-surface",
       icon: "bg-gradient-to-br from-blue-500 to-blue-600",
-      border: "border-blue-500/30",
-      text: "text-blue-700",
+      border: "border-blue-500/35",
+      text: "text-blue-700 dark:text-blue-300",
       progress: "bg-blue-500",
-      glow: "shadow-blue-500/30",
       checkmark: "bg-blue-500",
     },
     rose: {
-      bg: "from-rose-500/20 to-rose-600/10",
+      bg: "from-rose-500/15 via-surface to-surface",
       icon: "bg-gradient-to-br from-rose-500 to-rose-600",
-      border: "border-rose-500/30",
-      text: "text-rose-700",
+      border: "border-rose-500/35",
+      text: "text-rose-700 dark:text-rose-300",
       progress: "bg-rose-500",
-      glow: "shadow-rose-500/30",
       checkmark: "bg-rose-500",
     },
   };
@@ -273,95 +280,40 @@ export function AchievementBadge({ title, description, icon: Icon = Award, earne
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      whileHover={{ scale: earned ? 1.05 : 1.02, y: -4 }}
-      transition={{ duration: 0.3 }}
-      className={`group relative overflow-hidden rounded-3xl border-2 p-6 transition-all duration-300 ${
-        earned 
-          ? `${classes.border} bg-gradient-to-br ${classes.bg} shadow-xl ${classes.glow}` 
-          : "border-slate-200 bg-white shadow-soft hover:shadow-lg dark:border-slate-700 dark:bg-slate-800"
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      whileHover={{ y: -3 }}
+      className={`group relative overflow-hidden rounded-2xl border p-6 transition-all duration-300 ${
+        earned
+          ? `${classes.border} bg-gradient-to-br ${classes.bg} shadow-soft-lg`
+          : "border-line bg-surface shadow-card"
       }`}
-      style={{
-        transform: earned ? "translateZ(20px)" : "none",
-        transformStyle: "preserve-3d",
-      }}
     >
-      {/* Shiny overlay effect */}
-      {earned && (
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/20 to-white/0"
-          animate={{
-            x: ["-100%", "100%"],
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            repeatDelay: 5,
-            ease: "linear",
-          }}
-        />
-      )}
-
       <div className="relative z-10 flex items-start gap-4">
-        <motion.div
-          animate={earned ? { 
-            rotate: [0, -5, 5, -5, 0],
-            scale: [1, 1.1, 1],
-          } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className={`relative rounded-2xl p-4 shadow-lg ${
-            earned 
-              ? `${classes.icon} text-white` 
-              : "bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-500"
+        <div
+          className={`rounded-xl p-3.5 shadow-soft ${
+            earned ? `${classes.icon} text-white` : "bg-canvas text-muted"
           }`}
-          style={{
-            boxShadow: earned ? `0 8px 16px -4px ${color === 'accent' ? 'rgba(20, 184, 166, 0.5)' : 'rgba(0,0,0,0.3)'}` : undefined,
-          }}
         >
-          <Icon className="h-8 w-8" strokeWidth={2.5} />
-          
-          {/* 3D effect layers */}
-          {earned && (
-            <>
-              <div className="absolute inset-0 rounded-2xl bg-white/20" style={{ transform: "translateZ(-2px)" }} />
-              <div className="absolute inset-0 rounded-2xl bg-white/10" style={{ transform: "translateZ(-4px)" }} />
-            </>
-          )}
-        </motion.div>
+          <Icon className="h-7 w-7" strokeWidth={2.2} />
+        </div>
 
-        <div className="flex-1">
-          <h4 className={`font-display text-lg font-bold ${
-            earned ? classes.text : "text-slate-500 dark:text-slate-400"
-          }`}>
-            {title}
-          </h4>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{description}</p>
-          
-          {!earned && progress > 0 && (
+        <div className="min-w-0 flex-1 pr-6">
+          <h4 className={`font-display text-base font-bold ${earned ? classes.text : "text-ink"}`}>{title}</h4>
+          <p className="mt-1 text-xs leading-relaxed text-muted">{description}</p>
+
+          {!earned && (
             <div className="mt-4">
-              <div className="mb-2 flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-400">
+              <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-muted">
                 <span>Progress</span>
-                <span>{Math.round(progress)}%</span>
+                <span className="tabular-nums">{Math.round(progress)}%</span>
               </div>
-              <div className="relative h-3 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+              <div className="h-2 overflow-hidden rounded-full bg-canvas">
                 <motion.div
-                  className={`absolute h-full ${classes.progress} rounded-full shadow-inner`}
+                  className={`h-full rounded-full ${classes.progress}`}
                   initial={{ width: 0 }}
-                  animate={{ width: `${progress}%` }}
-                  transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
-                />
-                {/* Shimmer effect on progress bar */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                  animate={{
-                    x: ["-100%", "200%"],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
+                  animate={{ width: `${Math.max(0, Math.min(progress, 100))}%` }}
+                  transition={{ duration: 0.8, ease: "easeOut" }}
                 />
               </div>
             </div>
@@ -369,92 +321,53 @@ export function AchievementBadge({ title, description, icon: Icon = Award, earne
         </div>
       </div>
 
-      {/* Earned checkmark badge */}
       {earned && (
-        <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 200, delay: 0.4 }}
-          className="absolute right-4 top-4"
-        >
-          <div className={`flex h-10 w-10 items-center justify-center rounded-full ${classes.checkmark} text-white shadow-xl`}
-            style={{
-              boxShadow: `0 4px 12px ${color === 'accent' ? 'rgba(20, 184, 166, 0.5)' : 'rgba(0,0,0,0.3)'}`,
-            }}
-          >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-        </motion.div>
+        <div className={`absolute right-4 top-4 flex h-7 w-7 items-center justify-center rounded-full ${classes.checkmark} text-white shadow-soft`}>
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
       )}
     </motion.div>
   );
 }
 
-// Streak Counter
 export function StreakCounter({ count, label = "Day Streak" }) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.8 }}
+      initial={{ opacity: 0, scale: 0.94 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="relative overflow-hidden rounded-2xl border border-orange-500/20 bg-gradient-to-br from-orange-500/10 to-orange-500/5 p-6 shadow-soft"
+      className="relative overflow-hidden rounded-2xl border border-orange-500/25 bg-gradient-to-br from-orange-500/10 via-surface to-surface p-6 shadow-card"
     >
       <div className="flex items-center gap-4">
-        <motion.div
-          animate={{ 
-            scale: [1, 1.1, 1],
-            rotate: [0, 5, -5, 0],
-          }}
-          transition={{ 
-            repeat: Infinity, 
-            duration: 2,
-            repeatDelay: 3,
-          }}
-          className="rounded-xl bg-orange-500 p-3 text-white shadow-glow"
-        >
-          <Flame className="h-8 w-8" />
-        </motion.div>
+        <div className="rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 p-3 text-white shadow-soft">
+          <Flame className="h-7 w-7" />
+        </div>
         <div>
-          <motion.p 
-            className="font-display text-4xl font-bold text-ink"
-            key={count}
-            initial={{ scale: 1.2 }}
-            animate={{ scale: 1 }}
-          >
-            {count}
-          </motion.p>
-          <p className="text-sm font-medium text-muted">{label}</p>
+          <p className="font-display text-4xl font-bold tabular-nums text-ink">{count}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">{label}</p>
         </div>
       </div>
     </motion.div>
   );
 }
 
-// Loading Skeleton
 export function LoadingSkeleton({ className = "h-32" }) {
-  return (
-    <div className={`animate-pulse rounded-2xl bg-gradient-to-r from-canvas via-white to-canvas bg-[length:200%_100%] ${className}`} style={{ animation: "shimmer 2s infinite linear" }} />
-  );
+  return <div className={`animate-pulse rounded-2xl border border-line bg-surface/70 ${className}`} />;
 }
 
-// Empty State
 export function EmptyState({ icon: Icon = Sparkles, title, description, action }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex flex-col items-center justify-center rounded-2xl border border-line bg-white p-12 text-center shadow-soft"
+      className="flex flex-col items-center justify-center rounded-3xl border border-line bg-surface p-12 text-center shadow-card"
     >
-      <motion.div
-        animate={{ y: [0, -10, 0] }}
-        transition={{ repeat: Infinity, duration: 3 }}
-        className="mb-6 rounded-full bg-accent-soft p-6"
-      >
-        <Icon className="h-12 w-12 text-accent" />
-      </motion.div>
+      <div className="mb-5 rounded-2xl border border-accent/20 bg-accent/10 p-5">
+        <Icon className="h-10 w-10 text-accent dark:text-teal-400" />
+      </div>
       <h3 className="mb-2 font-display text-xl font-bold text-ink">{title}</h3>
-      <p className="mb-6 max-w-md text-muted">{description}</p>
+      <p className="mb-6 max-w-md text-sm text-muted">{description}</p>
       {action}
     </motion.div>
   );

@@ -1,13 +1,501 @@
 id,student_id,career_path_id,bio,personal_goals_text
-1,1,2,Interested in accessible frontend engineering.,Raise DSA confidence while keeping UI practice consistent.
-2,2,1,Wants to become a backend developer.,Stabilize recent DSA results and rebuild a weekly study rhythm.
-3,3,1,Comfortable with written exams; less practice in labs.,Convert theory knowledge into working programs.
-4,4,3,Performance varies widely between assessments.,Build a more even revision schedule.
-5,5,1,Steady across theory and labs.,Deepen graph algorithms and SQL query design.
-6,6,,Recently transferred; limited local records.,Complete diagnostic quizzes to establish a baseline.
-7,7,1,Clear backend career interest with incomplete skills.,"Learn SQL, APIs, and Git through small projects."
-8,8,2,IT student focused on web technologies.,Improve JavaScript problem solving.
-9,9,4,"Strong arrays and trees, weaker graphs.",Practice graph representations and traversals.
-10,10,3,Improving DBMS scores after extra SQL practice.,Move from SQL drills to transaction concepts.
-11,11,4,Exploring defensive security.,Connect networking theory to lab work.
-12,12,2,Fourth-semester student with few uploaded records.,Add diagnostic evidence before planning a large workload.
+1,1,4,Wants to become a backend developer.,Build strong foundation in databases.
+2,2,2,Passionate about web technologies.,Strengthen problem-solving skills.
+3,3,3,Learning full-stack development.,Prepare for competitive coding.
+4,4,2,Interested in cloud computing.,Learn industry best practices.
+5,5,3,Exploring data science and analytics.,Develop project portfolio.
+6,6,2,Exploring AI and machine learning.,Enhance practical coding abilities.
+7,7,2,Wants to become a backend developer.,Prepare for competitive coding.
+8,8,1,Exploring data science and analytics.,Build strong foundation in databases.
+9,9,3,Focus on cybersecurity.,Learn industry best practices.
+10,10,2,Wants to become a backend developer.,Learn industry best practices.
+11,11,4,Exploring AI and machine learning.,Master data structures and algorithms.
+12,12,3,Passionate about web technologies.,Master data structures and algorithms.
+13,13,4,Wants to become a backend developer.,Strengthen problem-solving skills.
+14,14,1,Exploring AI and machine learning.,Build strong foundation in databases.
+15,15,1,Exploring AI and machine learning.,Prepare for competitive coding.
+16,16,3,Passionate about web technologies.,Enhance practical coding abilities.
+17,17,4,Exploring AI and machine learning.,Build strong foundation in databases.
+18,18,4,Learning full-stack development.,Learn industry best practices.
+19,19,4,Interested in software development.,Improve programming skills.
+20,20,4,Passionate about web technologies.,Improve programming skills.
+21,21,2,Interested in software development.,Learn industry best practices.
+22,22,3,Interested in software development.,Enhance practical coding abilities.
+23,23,3,Interested in software development.,Prepare for competitive coding.
+24,24,2,Focus on cybersecurity.,Build strong foundation in databases.
+25,25,2,Learning full-stack development.,Prepare for competitive coding.
+26,26,4,Interested in software development.,Enhance practical coding abilities.
+27,27,1,Passionate about web technologies.,Learn industry best practices.
+28,28,4,Learning full-stack development.,Build strong foundation in databases.
+29,29,4,Interested in software development.,Master data structures and algorithms.
+30,30,4,Exploring data science and analytics.,Master data structures and algorithms.
+31,31,4,Learning full-stack development.,Build strong foundation in databases.
+32,32,1,Learning full-stack development.,Develop project portfolio.
+33,33,4,Wants to become a backend developer.,Develop project portfolio.
+34,34,3,Exploring AI and machine learning.,Enhance practical coding abilities.
+35,35,4,Interested in software development.,Master data structures and algorithms.
+36,36,1,Exploring AI and machine learning.,Build strong foundation in databases.
+37,37,2,Passionate about web technologies.,Strengthen problem-solving skills.
+38,38,4,Passionate about web technologies.,Learn industry best practices.
+39,39,2,Learning full-stack development.,Enhance practical coding abilities.
+40,40,2,Exploring AI and machine learning.,Learn industry best practices.
+41,41,1,Exploring AI and machine learning.,Learn industry best practices.
+42,42,1,Focus on cybersecurity.,Develop project portfolio.
+43,43,2,Focus on cybersecurity.,Strengthen problem-solving skills.
+44,44,4,Wants to become a backend developer.,Improve programming skills.
+45,45,2,Learning full-stack development.,Master data structures and algorithms.
+46,46,2,Exploring AI and machine learning.,Build strong foundation in databases.
+47,47,3,Exploring AI and machine learning.,Improve programming skills.
+48,48,1,Wants to become a backend developer.,Develop project portfolio.
+49,49,1,Learning full-stack development.,Strengthen problem-solving skills.
+50,50,1,Interested in software development.,Enhance practical coding abilities.
+51,51,2,Exploring AI and machine learning.,Strengthen problem-solving skills.
+52,52,3,Passionate about web technologies.,Prepare for competitive coding.
+53,53,4,Interested in software development.,Strengthen problem-solving skills.
+54,54,4,Interested in cloud computing.,Enhance practical coding abilities.
+55,55,1,Wants to become a backend developer.,Improve programming skills.
+56,56,1,Wants to become a backend developer.,Learn industry best practices.
+57,57,3,Focus on cybersecurity.,Learn industry best practices.
+58,58,4,Exploring AI and machine learning.,Master data structures and algorithms.
+59,59,4,Exploring data science and analytics.,Develop project portfolio.
+60,60,4,Exploring AI and machine learning.,Master data structures and algorithms.
+61,61,3,Exploring AI and machine learning.,Develop project portfolio.
+62,62,3,Interested in cloud computing.,Build strong foundation in databases.
+63,63,2,Focus on cybersecurity.,Build strong foundation in databases.
+64,64,4,Exploring data science and analytics.,Prepare for competitive coding.
+65,65,4,Passionate about web technologies.,Master data structures and algorithms.
+66,66,4,Passionate about web technologies.,Enhance practical coding abilities.
+67,67,1,Exploring data science and analytics.,Prepare for competitive coding.
+68,68,3,Learning full-stack development.,Master data structures and algorithms.
+69,69,1,Focus on cybersecurity.,Improve programming skills.
+70,70,4,Focus on cybersecurity.,Improve programming skills.
+71,71,2,Learning full-stack development.,Enhance practical coding abilities.
+72,72,4,Learning full-stack development.,Prepare for competitive coding.
+73,73,4,Focus on cybersecurity.,Develop project portfolio.
+74,74,3,Interested in cloud computing.,Build strong foundation in databases.
+75,75,4,Interested in cloud computing.,Strengthen problem-solving skills.
+76,76,3,Wants to become a backend developer.,Learn industry best practices.
+77,77,2,Learning full-stack development.,Learn industry best practices.
+78,78,3,Passionate about web technologies.,Prepare for competitive coding.
+79,79,3,Focus on cybersecurity.,Develop project portfolio.
+80,80,4,Exploring data science and analytics.,Learn industry best practices.
+81,81,3,Passionate about web technologies.,Enhance practical coding abilities.
+82,82,3,Learning full-stack development.,Build strong foundation in databases.
+83,83,3,Exploring data science and analytics.,Develop project portfolio.
+84,84,3,Wants to become a backend developer.,Build strong foundation in databases.
+85,85,2,Interested in software development.,Prepare for competitive coding.
+86,86,2,Focus on cybersecurity.,Master data structures and algorithms.
+87,87,2,Wants to become a backend developer.,Learn industry best practices.
+88,88,1,Passionate about web technologies.,Improve programming skills.
+89,89,1,Focus on cybersecurity.,Build strong foundation in databases.
+90,90,4,Focus on cybersecurity.,Improve programming skills.
+91,91,2,Learning full-stack development.,Prepare for competitive coding.
+92,92,1,Exploring AI and machine learning.,Strengthen problem-solving skills.
+93,93,4,Interested in cloud computing.,Build strong foundation in databases.
+94,94,4,Exploring AI and machine learning.,Master data structures and algorithms.
+95,95,1,Interested in software development.,Develop project portfolio.
+96,96,2,Wants to become a backend developer.,Prepare for competitive coding.
+97,97,1,Passionate about web technologies.,Prepare for competitive coding.
+98,98,4,Wants to become a backend developer.,Master data structures and algorithms.
+99,99,2,Interested in cloud computing.,Strengthen problem-solving skills.
+100,100,1,Interested in software development.,Enhance practical coding abilities.
+101,101,2,Focus on cybersecurity.,Prepare for competitive coding.
+102,102,3,Exploring data science and analytics.,Strengthen problem-solving skills.
+103,103,2,Passionate about web technologies.,Prepare for competitive coding.
+104,104,3,Interested in cloud computing.,Build strong foundation in databases.
+105,105,1,Interested in cloud computing.,Learn industry best practices.
+106,106,3,Exploring data science and analytics.,Learn industry best practices.
+107,107,1,Learning full-stack development.,Develop project portfolio.
+108,108,4,Wants to become a backend developer.,Develop project portfolio.
+109,109,3,Exploring AI and machine learning.,Master data structures and algorithms.
+110,110,3,Passionate about web technologies.,Build strong foundation in databases.
+111,111,4,Learning full-stack development.,Improve programming skills.
+112,112,3,Exploring AI and machine learning.,Strengthen problem-solving skills.
+113,113,3,Passionate about web technologies.,Strengthen problem-solving skills.
+114,114,3,Interested in software development.,Develop project portfolio.
+115,115,1,Learning full-stack development.,Build strong foundation in databases.
+116,116,4,Interested in cloud computing.,Enhance practical coding abilities.
+117,117,2,Interested in software development.,Learn industry best practices.
+118,118,3,Focus on cybersecurity.,Improve programming skills.
+119,119,4,Interested in software development.,Prepare for competitive coding.
+120,120,1,Exploring data science and analytics.,Prepare for competitive coding.
+121,121,3,Passionate about web technologies.,Build strong foundation in databases.
+122,122,4,Exploring AI and machine learning.,Prepare for competitive coding.
+123,123,4,Exploring AI and machine learning.,Develop project portfolio.
+124,124,3,Learning full-stack development.,Develop project portfolio.
+125,125,2,Exploring data science and analytics.,Master data structures and algorithms.
+126,126,2,Interested in software development.,Strengthen problem-solving skills.
+127,127,2,Focus on cybersecurity.,Develop project portfolio.
+128,128,2,Interested in cloud computing.,Strengthen problem-solving skills.
+129,129,2,Learning full-stack development.,Strengthen problem-solving skills.
+130,130,3,Wants to become a backend developer.,Build strong foundation in databases.
+131,131,2,Learning full-stack development.,Build strong foundation in databases.
+132,132,3,Passionate about web technologies.,Improve programming skills.
+133,133,2,Focus on cybersecurity.,Build strong foundation in databases.
+134,134,3,Learning full-stack development.,Prepare for competitive coding.
+135,135,2,Exploring data science and analytics.,Prepare for competitive coding.
+136,136,1,Passionate about web technologies.,Improve programming skills.
+137,137,2,Exploring data science and analytics.,Develop project portfolio.
+138,138,2,Interested in software development.,Strengthen problem-solving skills.
+139,139,4,Wants to become a backend developer.,Enhance practical coding abilities.
+140,140,2,Wants to become a backend developer.,Improve programming skills.
+141,141,3,Focus on cybersecurity.,Build strong foundation in databases.
+142,142,3,Interested in software development.,Improve programming skills.
+143,143,2,Wants to become a backend developer.,Enhance practical coding abilities.
+144,144,1,Interested in cloud computing.,Strengthen problem-solving skills.
+145,145,2,Interested in cloud computing.,Develop project portfolio.
+146,146,1,Focus on cybersecurity.,Master data structures and algorithms.
+147,147,4,Focus on cybersecurity.,Strengthen problem-solving skills.
+148,148,2,Focus on cybersecurity.,Develop project portfolio.
+149,149,3,Learning full-stack development.,Build strong foundation in databases.
+150,150,2,Learning full-stack development.,Learn industry best practices.
+151,151,4,Learning full-stack development.,Prepare for competitive coding.
+152,152,3,Focus on cybersecurity.,Develop project portfolio.
+153,153,3,Interested in software development.,Strengthen problem-solving skills.
+154,154,1,Interested in cloud computing.,Improve programming skills.
+155,155,2,Interested in software development.,Build strong foundation in databases.
+156,156,2,Focus on cybersecurity.,Learn industry best practices.
+157,157,2,Exploring data science and analytics.,Improve programming skills.
+158,158,4,Interested in cloud computing.,Master data structures and algorithms.
+159,159,1,Wants to become a backend developer.,Enhance practical coding abilities.
+160,160,4,Interested in cloud computing.,Develop project portfolio.
+161,161,3,Exploring AI and machine learning.,Improve programming skills.
+162,162,2,Focus on cybersecurity.,Enhance practical coding abilities.
+163,163,2,Passionate about web technologies.,Strengthen problem-solving skills.
+164,164,4,Exploring data science and analytics.,Develop project portfolio.
+165,165,2,Exploring AI and machine learning.,Improve programming skills.
+166,166,1,Wants to become a backend developer.,Build strong foundation in databases.
+167,167,4,Passionate about web technologies.,Prepare for competitive coding.
+168,168,2,Focus on cybersecurity.,Enhance practical coding abilities.
+169,169,2,Interested in software development.,Improve programming skills.
+170,170,4,Exploring AI and machine learning.,Learn industry best practices.
+171,171,3,Learning full-stack development.,Prepare for competitive coding.
+172,172,2,Interested in software development.,Build strong foundation in databases.
+173,173,4,Interested in software development.,Strengthen problem-solving skills.
+174,174,2,Exploring AI and machine learning.,Prepare for competitive coding.
+175,175,3,Interested in cloud computing.,Master data structures and algorithms.
+176,176,3,Wants to become a backend developer.,Enhance practical coding abilities.
+177,177,4,Passionate about web technologies.,Build strong foundation in databases.
+178,178,2,Learning full-stack development.,Improve programming skills.
+179,179,3,Interested in cloud computing.,Enhance practical coding abilities.
+180,180,4,Exploring AI and machine learning.,Learn industry best practices.
+181,181,1,Wants to become a backend developer.,Master data structures and algorithms.
+182,182,1,Passionate about web technologies.,Build strong foundation in databases.
+183,183,3,Passionate about web technologies.,Build strong foundation in databases.
+184,184,2,Interested in cloud computing.,Enhance practical coding abilities.
+185,185,4,Learning full-stack development.,Learn industry best practices.
+186,186,3,Passionate about web technologies.,Build strong foundation in databases.
+187,187,2,Wants to become a backend developer.,Enhance practical coding abilities.
+188,188,4,Interested in software development.,Improve programming skills.
+189,189,2,Exploring AI and machine learning.,Improve programming skills.
+190,190,1,Passionate about web technologies.,Improve programming skills.
+191,191,1,Interested in software development.,Prepare for competitive coding.
+192,192,4,Interested in software development.,Strengthen problem-solving skills.
+193,193,2,Learning full-stack development.,Improve programming skills.
+194,194,1,Interested in software development.,Learn industry best practices.
+195,195,2,Wants to become a backend developer.,Develop project portfolio.
+196,196,3,Passionate about web technologies.,Improve programming skills.
+197,197,4,Interested in software development.,Strengthen problem-solving skills.
+198,198,4,Passionate about web technologies.,Develop project portfolio.
+199,199,2,Exploring data science and analytics.,Develop project portfolio.
+200,200,4,Exploring data science and analytics.,Improve programming skills.
+201,201,4,Exploring data science and analytics.,Develop project portfolio.
+202,202,2,Exploring data science and analytics.,Improve programming skills.
+203,203,2,Passionate about web technologies.,Strengthen problem-solving skills.
+204,204,1,Interested in software development.,Develop project portfolio.
+205,205,4,Exploring AI and machine learning.,Build strong foundation in databases.
+206,206,4,Exploring data science and analytics.,Prepare for competitive coding.
+207,207,2,Passionate about web technologies.,Improve programming skills.
+208,208,1,Wants to become a backend developer.,Prepare for competitive coding.
+209,209,1,Learning full-stack development.,Learn industry best practices.
+210,210,4,Exploring data science and analytics.,Enhance practical coding abilities.
+211,211,3,Interested in software development.,Develop project portfolio.
+212,212,4,Wants to become a backend developer.,Strengthen problem-solving skills.
+213,213,3,Passionate about web technologies.,Strengthen problem-solving skills.
+214,214,2,Focus on cybersecurity.,Strengthen problem-solving skills.
+215,215,4,Exploring data science and analytics.,Master data structures and algorithms.
+216,216,4,Exploring AI and machine learning.,Master data structures and algorithms.
+217,217,4,Focus on cybersecurity.,Build strong foundation in databases.
+218,218,4,Focus on cybersecurity.,Prepare for competitive coding.
+219,219,2,Wants to become a backend developer.,Master data structures and algorithms.
+220,220,4,Interested in software development.,Develop project portfolio.
+221,221,2,Exploring data science and analytics.,Enhance practical coding abilities.
+222,222,2,Wants to become a backend developer.,Prepare for competitive coding.
+223,223,3,Interested in cloud computing.,Improve programming skills.
+224,224,2,Wants to become a backend developer.,Improve programming skills.
+225,225,1,Learning full-stack development.,Improve programming skills.
+226,226,1,Wants to become a backend developer.,Prepare for competitive coding.
+227,227,4,Interested in cloud computing.,Enhance practical coding abilities.
+228,228,2,Exploring data science and analytics.,Learn industry best practices.
+229,229,2,Wants to become a backend developer.,Build strong foundation in databases.
+230,230,2,Learning full-stack development.,Strengthen problem-solving skills.
+231,231,3,Wants to become a backend developer.,Develop project portfolio.
+232,232,3,Wants to become a backend developer.,Build strong foundation in databases.
+233,233,3,Interested in software development.,Master data structures and algorithms.
+234,234,3,Exploring data science and analytics.,Improve programming skills.
+235,235,4,Interested in cloud computing.,Improve programming skills.
+236,236,4,Wants to become a backend developer.,Strengthen problem-solving skills.
+237,237,2,Passionate about web technologies.,Enhance practical coding abilities.
+238,238,3,Passionate about web technologies.,Enhance practical coding abilities.
+239,239,2,Passionate about web technologies.,Improve programming skills.
+240,240,4,Wants to become a backend developer.,Improve programming skills.
+241,241,2,Focus on cybersecurity.,Strengthen problem-solving skills.
+242,242,4,Learning full-stack development.,Enhance practical coding abilities.
+243,243,4,Learning full-stack development.,Develop project portfolio.
+244,244,1,Interested in cloud computing.,Master data structures and algorithms.
+245,245,1,Interested in cloud computing.,Prepare for competitive coding.
+246,246,3,Learning full-stack development.,Develop project portfolio.
+247,247,4,Exploring AI and machine learning.,Learn industry best practices.
+248,248,3,Exploring data science and analytics.,Improve programming skills.
+249,249,3,Exploring AI and machine learning.,Improve programming skills.
+250,250,2,Passionate about web technologies.,Improve programming skills.
+251,251,3,Passionate about web technologies.,Learn industry best practices.
+252,252,3,Interested in software development.,Master data structures and algorithms.
+253,253,3,Interested in software development.,Improve programming skills.
+254,254,1,Passionate about web technologies.,Enhance practical coding abilities.
+255,255,1,Focus on cybersecurity.,Learn industry best practices.
+256,256,1,Focus on cybersecurity.,Develop project portfolio.
+257,257,2,Focus on cybersecurity.,Develop project portfolio.
+258,258,1,Exploring data science and analytics.,Learn industry best practices.
+259,259,2,Interested in cloud computing.,Develop project portfolio.
+260,260,2,Interested in software development.,Learn industry best practices.
+261,261,1,Wants to become a backend developer.,Learn industry best practices.
+262,262,3,Exploring AI and machine learning.,Develop project portfolio.
+263,263,3,Learning full-stack development.,Build strong foundation in databases.
+264,264,3,Exploring data science and analytics.,Develop project portfolio.
+265,265,4,Interested in software development.,Strengthen problem-solving skills.
+266,266,1,Exploring data science and analytics.,Improve programming skills.
+267,267,4,Exploring AI and machine learning.,Strengthen problem-solving skills.
+268,268,4,Interested in software development.,Prepare for competitive coding.
+269,269,2,Focus on cybersecurity.,Enhance practical coding abilities.
+270,270,1,Learning full-stack development.,Strengthen problem-solving skills.
+271,271,1,Exploring AI and machine learning.,Build strong foundation in databases.
+272,272,2,Exploring data science and analytics.,Learn industry best practices.
+273,273,4,Interested in cloud computing.,Enhance practical coding abilities.
+274,274,1,Wants to become a backend developer.,Develop project portfolio.
+275,275,2,Interested in cloud computing.,Learn industry best practices.
+276,276,2,Interested in software development.,Master data structures and algorithms.
+277,277,3,Focus on cybersecurity.,Learn industry best practices.
+278,278,1,Interested in cloud computing.,Develop project portfolio.
+279,279,2,Passionate about web technologies.,Prepare for competitive coding.
+280,280,4,Exploring data science and analytics.,Master data structures and algorithms.
+281,281,3,Passionate about web technologies.,Prepare for competitive coding.
+282,282,3,Wants to become a backend developer.,Enhance practical coding abilities.
+283,283,1,Learning full-stack development.,Improve programming skills.
+284,284,2,Wants to become a backend developer.,Enhance practical coding abilities.
+285,285,2,Interested in cloud computing.,Enhance practical coding abilities.
+286,286,3,Wants to become a backend developer.,Strengthen problem-solving skills.
+287,287,2,Interested in cloud computing.,Prepare for competitive coding.
+288,288,4,Focus on cybersecurity.,Strengthen problem-solving skills.
+289,289,2,Interested in cloud computing.,Prepare for competitive coding.
+290,290,4,Exploring AI and machine learning.,Build strong foundation in databases.
+291,291,1,Interested in cloud computing.,Prepare for competitive coding.
+292,292,4,Learning full-stack development.,Build strong foundation in databases.
+293,293,3,Focus on cybersecurity.,Learn industry best practices.
+294,294,3,Exploring AI and machine learning.,Prepare for competitive coding.
+295,295,3,Learning full-stack development.,Learn industry best practices.
+296,296,4,Learning full-stack development.,Enhance practical coding abilities.
+297,297,1,Passionate about web technologies.,Build strong foundation in databases.
+298,298,2,Passionate about web technologies.,Master data structures and algorithms.
+299,299,1,Exploring data science and analytics.,Build strong foundation in databases.
+300,300,4,Exploring data science and analytics.,Prepare for competitive coding.
+301,301,4,Learning full-stack development.,Learn industry best practices.
+302,302,4,Interested in software development.,Develop project portfolio.
+303,303,2,Interested in software development.,Improve programming skills.
+304,304,1,Wants to become a backend developer.,Prepare for competitive coding.
+305,305,3,Interested in software development.,Prepare for competitive coding.
+306,306,2,Focus on cybersecurity.,Prepare for competitive coding.
+307,307,2,Learning full-stack development.,Prepare for competitive coding.
+308,308,2,Exploring data science and analytics.,Improve programming skills.
+309,309,1,Focus on cybersecurity.,Prepare for competitive coding.
+310,310,1,Wants to become a backend developer.,Build strong foundation in databases.
+311,311,2,Passionate about web technologies.,Learn industry best practices.
+312,312,2,Exploring data science and analytics.,Build strong foundation in databases.
+313,313,4,Wants to become a backend developer.,Build strong foundation in databases.
+314,314,1,Focus on cybersecurity.,Develop project portfolio.
+315,315,4,Wants to become a backend developer.,Learn industry best practices.
+316,316,2,Learning full-stack development.,Prepare for competitive coding.
+317,317,3,Passionate about web technologies.,Strengthen problem-solving skills.
+318,318,4,Learning full-stack development.,Learn industry best practices.
+319,319,2,Learning full-stack development.,Build strong foundation in databases.
+320,320,1,Wants to become a backend developer.,Build strong foundation in databases.
+321,321,1,Interested in cloud computing.,Learn industry best practices.
+322,322,2,Wants to become a backend developer.,Prepare for competitive coding.
+323,323,4,Focus on cybersecurity.,Master data structures and algorithms.
+324,324,3,Exploring data science and analytics.,Prepare for competitive coding.
+325,325,1,Interested in cloud computing.,Enhance practical coding abilities.
+326,326,2,Interested in software development.,Strengthen problem-solving skills.
+327,327,1,Exploring data science and analytics.,Strengthen problem-solving skills.
+328,328,2,Exploring data science and analytics.,Improve programming skills.
+329,329,3,Focus on cybersecurity.,Enhance practical coding abilities.
+330,330,3,Wants to become a backend developer.,Build strong foundation in databases.
+331,331,1,Learning full-stack development.,Learn industry best practices.
+332,332,4,Wants to become a backend developer.,Improve programming skills.
+333,333,2,Focus on cybersecurity.,Learn industry best practices.
+334,334,3,Exploring AI and machine learning.,Strengthen problem-solving skills.
+335,335,2,Interested in software development.,Build strong foundation in databases.
+336,336,2,Focus on cybersecurity.,Build strong foundation in databases.
+337,337,3,Passionate about web technologies.,Develop project portfolio.
+338,338,1,Focus on cybersecurity.,Enhance practical coding abilities.
+339,339,3,Wants to become a backend developer.,Strengthen problem-solving skills.
+340,340,3,Learning full-stack development.,Learn industry best practices.
+341,341,1,Interested in cloud computing.,Master data structures and algorithms.
+342,342,1,Exploring AI and machine learning.,Develop project portfolio.
+343,343,4,Exploring data science and analytics.,Learn industry best practices.
+344,344,2,Interested in cloud computing.,Learn industry best practices.
+345,345,2,Learning full-stack development.,Enhance practical coding abilities.
+346,346,3,Interested in cloud computing.,Develop project portfolio.
+347,347,1,Exploring AI and machine learning.,Develop project portfolio.
+348,348,2,Exploring data science and analytics.,Strengthen problem-solving skills.
+349,349,3,Passionate about web technologies.,Enhance practical coding abilities.
+350,350,1,Interested in cloud computing.,Master data structures and algorithms.
+351,351,2,Passionate about web technologies.,Build strong foundation in databases.
+352,352,3,Exploring data science and analytics.,Master data structures and algorithms.
+353,353,3,Exploring data science and analytics.,Strengthen problem-solving skills.
+354,354,4,Exploring AI and machine learning.,Strengthen problem-solving skills.
+355,355,2,Interested in software development.,Improve programming skills.
+356,356,4,Focus on cybersecurity.,Master data structures and algorithms.
+357,357,1,Wants to become a backend developer.,Build strong foundation in databases.
+358,358,3,Exploring data science and analytics.,Enhance practical coding abilities.
+359,359,4,Interested in software development.,Prepare for competitive coding.
+360,360,1,Interested in software development.,Enhance practical coding abilities.
+361,361,2,Passionate about web technologies.,Prepare for competitive coding.
+362,362,3,Exploring data science and analytics.,Improve programming skills.
+363,363,3,Interested in software development.,Enhance practical coding abilities.
+364,364,2,Focus on cybersecurity.,Strengthen problem-solving skills.
+365,365,3,Passionate about web technologies.,Build strong foundation in databases.
+366,366,3,Exploring data science and analytics.,Learn industry best practices.
+367,367,4,Wants to become a backend developer.,Develop project portfolio.
+368,368,3,Interested in cloud computing.,Improve programming skills.
+369,369,3,Wants to become a backend developer.,Strengthen problem-solving skills.
+370,370,2,Interested in cloud computing.,Strengthen problem-solving skills.
+371,371,4,Exploring AI and machine learning.,Build strong foundation in databases.
+372,372,2,Exploring data science and analytics.,Master data structures and algorithms.
+373,373,1,Exploring AI and machine learning.,Improve programming skills.
+374,374,1,Focus on cybersecurity.,Prepare for competitive coding.
+375,375,3,Focus on cybersecurity.,Build strong foundation in databases.
+376,376,3,Interested in cloud computing.,Learn industry best practices.
+377,377,2,Learning full-stack development.,Improve programming skills.
+378,378,4,Focus on cybersecurity.,Prepare for competitive coding.
+379,379,1,Focus on cybersecurity.,Learn industry best practices.
+380,380,4,Interested in cloud computing.,Enhance practical coding abilities.
+381,381,4,Wants to become a backend developer.,Learn industry best practices.
+382,382,4,Interested in cloud computing.,Improve programming skills.
+383,383,4,Interested in software development.,Prepare for competitive coding.
+384,384,2,Interested in software development.,Improve programming skills.
+385,385,1,Exploring AI and machine learning.,Prepare for competitive coding.
+386,386,1,Interested in software development.,Build strong foundation in databases.
+387,387,4,Wants to become a backend developer.,Prepare for competitive coding.
+388,388,1,Focus on cybersecurity.,Strengthen problem-solving skills.
+389,389,4,Exploring AI and machine learning.,Build strong foundation in databases.
+390,390,3,Interested in software development.,Master data structures and algorithms.
+391,391,4,Focus on cybersecurity.,Enhance practical coding abilities.
+392,392,3,Exploring AI and machine learning.,Build strong foundation in databases.
+393,393,4,Learning full-stack development.,Strengthen problem-solving skills.
+394,394,2,Exploring data science and analytics.,Master data structures and algorithms.
+395,395,1,Passionate about web technologies.,Enhance practical coding abilities.
+396,396,1,Learning full-stack development.,Develop project portfolio.
+397,397,4,Wants to become a backend developer.,Prepare for competitive coding.
+398,398,2,Learning full-stack development.,Build strong foundation in databases.
+399,399,3,Focus on cybersecurity.,Build strong foundation in databases.
+400,400,2,Exploring data science and analytics.,Build strong foundation in databases.
+401,401,4,Wants to become a backend developer.,Prepare for competitive coding.
+402,402,3,Exploring AI and machine learning.,Improve programming skills.
+403,403,4,Wants to become a backend developer.,Prepare for competitive coding.
+404,404,3,Passionate about web technologies.,Strengthen problem-solving skills.
+405,405,3,Passionate about web technologies.,Strengthen problem-solving skills.
+406,406,3,Interested in cloud computing.,Master data structures and algorithms.
+407,407,4,Passionate about web technologies.,Prepare for competitive coding.
+408,408,4,Wants to become a backend developer.,Prepare for competitive coding.
+409,409,3,Interested in cloud computing.,Strengthen problem-solving skills.
+410,410,2,Interested in cloud computing.,Master data structures and algorithms.
+411,411,3,Exploring AI and machine learning.,Develop project portfolio.
+412,412,2,Interested in cloud computing.,Master data structures and algorithms.
+413,413,4,Interested in cloud computing.,Strengthen problem-solving skills.
+414,414,3,Focus on cybersecurity.,Master data structures and algorithms.
+415,415,2,Interested in cloud computing.,Build strong foundation in databases.
+416,416,3,Exploring AI and machine learning.,Develop project portfolio.
+417,417,2,Interested in cloud computing.,Develop project portfolio.
+418,418,2,Exploring data science and analytics.,Enhance practical coding abilities.
+419,419,2,Interested in software development.,Learn industry best practices.
+420,420,2,Interested in cloud computing.,Prepare for competitive coding.
+421,421,2,Passionate about web technologies.,Build strong foundation in databases.
+422,422,2,Passionate about web technologies.,Build strong foundation in databases.
+423,423,3,Exploring data science and analytics.,Prepare for competitive coding.
+424,424,4,Exploring AI and machine learning.,Develop project portfolio.
+425,425,3,Focus on cybersecurity.,Build strong foundation in databases.
+426,426,1,Learning full-stack development.,Build strong foundation in databases.
+427,427,3,Exploring AI and machine learning.,Strengthen problem-solving skills.
+428,428,3,Exploring AI and machine learning.,Develop project portfolio.
+429,429,4,Exploring data science and analytics.,Enhance practical coding abilities.
+430,430,1,Wants to become a backend developer.,Improve programming skills.
+431,431,2,Interested in software development.,Strengthen problem-solving skills.
+432,432,2,Focus on cybersecurity.,Build strong foundation in databases.
+433,433,3,Wants to become a backend developer.,Learn industry best practices.
+434,434,2,Interested in software development.,Improve programming skills.
+435,435,4,Focus on cybersecurity.,Learn industry best practices.
+436,436,3,Interested in cloud computing.,Develop project portfolio.
+437,437,2,Interested in software development.,Strengthen problem-solving skills.
+438,438,4,Learning full-stack development.,Master data structures and algorithms.
+439,439,4,Learning full-stack development.,Strengthen problem-solving skills.
+440,440,2,Wants to become a backend developer.,Enhance practical coding abilities.
+441,441,1,Interested in cloud computing.,Master data structures and algorithms.
+442,442,1,Interested in software development.,Improve programming skills.
+443,443,4,Exploring AI and machine learning.,Improve programming skills.
+444,444,3,Interested in software development.,Develop project portfolio.
+445,445,2,Exploring AI and machine learning.,Master data structures and algorithms.
+446,446,3,Passionate about web technologies.,Improve programming skills.
+447,447,2,Learning full-stack development.,Master data structures and algorithms.
+448,448,3,Interested in cloud computing.,Prepare for competitive coding.
+449,449,3,Interested in cloud computing.,Strengthen problem-solving skills.
+450,450,3,Focus on cybersecurity.,Master data structures and algorithms.
+451,451,3,Passionate about web technologies.,Build strong foundation in databases.
+452,452,4,Focus on cybersecurity.,Improve programming skills.
+453,453,2,Learning full-stack development.,Improve programming skills.
+454,454,3,Exploring AI and machine learning.,Improve programming skills.
+455,455,2,Focus on cybersecurity.,Learn industry best practices.
+456,456,1,Wants to become a backend developer.,Improve programming skills.
+457,457,4,Interested in software development.,Master data structures and algorithms.
+458,458,2,Exploring data science and analytics.,Enhance practical coding abilities.
+459,459,3,Exploring data science and analytics.,Develop project portfolio.
+460,460,3,Exploring data science and analytics.,Master data structures and algorithms.
+461,461,2,Exploring AI and machine learning.,Improve programming skills.
+462,462,1,Exploring data science and analytics.,Enhance practical coding abilities.
+463,463,4,Focus on cybersecurity.,Enhance practical coding abilities.
+464,464,4,Exploring AI and machine learning.,Strengthen problem-solving skills.
+465,465,1,Interested in software development.,Develop project portfolio.
+466,466,3,Focus on cybersecurity.,Learn industry best practices.
+467,467,3,Focus on cybersecurity.,Enhance practical coding abilities.
+468,468,1,Wants to become a backend developer.,Improve programming skills.
+469,469,4,Passionate about web technologies.,Develop project portfolio.
+470,470,2,Interested in software development.,Develop project portfolio.
+471,471,3,Wants to become a backend developer.,Prepare for competitive coding.
+472,472,2,Focus on cybersecurity.,Enhance practical coding abilities.
+473,473,3,Exploring data science and analytics.,Build strong foundation in databases.
+474,474,3,Interested in software development.,Enhance practical coding abilities.
+475,475,4,Exploring AI and machine learning.,Learn industry best practices.
+476,476,3,Interested in software development.,Strengthen problem-solving skills.
+477,477,4,Focus on cybersecurity.,Master data structures and algorithms.
+478,478,1,Learning full-stack development.,Build strong foundation in databases.
+479,479,4,Learning full-stack development.,Strengthen problem-solving skills.
+480,480,2,Focus on cybersecurity.,Learn industry best practices.
+481,481,2,Exploring AI and machine learning.,Enhance practical coding abilities.
+482,482,1,Exploring data science and analytics.,Improve programming skills.
+483,483,2,Interested in software development.,Enhance practical coding abilities.
+484,484,3,Focus on cybersecurity.,Improve programming skills.
+485,485,2,Interested in software development.,Develop project portfolio.
+486,486,4,Exploring data science and analytics.,Enhance practical coding abilities.
+487,487,1,Interested in software development.,Master data structures and algorithms.
+488,488,1,Interested in cloud computing.,Develop project portfolio.
+489,489,4,Interested in cloud computing.,Improve programming skills.
+490,490,1,Exploring AI and machine learning.,Master data structures and algorithms.
+491,491,3,Wants to become a backend developer.,Enhance practical coding abilities.
+492,492,3,Learning full-stack development.,Learn industry best practices.
+493,493,2,Interested in software development.,Enhance practical coding abilities.
+494,494,4,Learning full-stack development.,Improve programming skills.
+495,495,2,Exploring data science and analytics.,Enhance practical coding abilities.
+496,496,3,Learning full-stack development.,Prepare for competitive coding.
+497,497,2,Interested in software development.,Develop project portfolio.
+498,498,4,Exploring AI and machine learning.,Learn industry best practices.
+499,499,3,Learning full-stack development.,Improve programming skills.
+500,500,2,Passionate about web technologies.,Develop project portfolio.

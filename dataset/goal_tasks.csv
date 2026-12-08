@@ -1,29 +1,21 @@
 id,goal_id,title,day_index,is_complete,completed_at
-1,1,Review singly linked list structure and node diagrams,1,true,2025-10-22
-2,1,"Study insertion at head, tail, and middle",2,true,2025-10-22
-3,1,Study deletion and edge cases,3,false,
-4,1,Trace two worked examples on paper,4,false,
-5,1,Solve three beginner coding problems,5,false,
-6,1,Review mistakes from those problems,6,false,
-7,1,Complete a short diagnostic on linked lists,7,false,
-8,2,Choose one lecture topic and rewrite it as a function list,1,true,2025-10-22
-9,2,Implement the first function with tests,2,true,2025-10-22
-10,2,Implement the remaining functions,3,false,
-11,2,Run the lab checklist against the code,4,false,
-12,2,Fix failing cases,5,false,
-13,2,Record what remained confusing,6,false,
-14,2,Retry a similar lab exercise,7,false,
-15,3,Revise arrays and complexity notes,1,true,2025-10-22
-16,3,Solve two medium array problems,2,true,2025-10-22
-17,3,Revise tree traversals,3,false,
-18,3,Attempt one previous quiz question,4,false,
-19,3,Restudy any incorrect step,5,false,
-20,3,Write a one-page summary,6,false,
-21,3,Plan next week's three focus problems,7,false,
-22,4,Review graph representations,1,true,2025-10-22
-23,4,Implement adjacency list in Python,2,true,2025-10-22
-24,4,Hand-trace BFS,3,false,
-25,4,Hand-trace DFS,4,false,
-26,4,Code BFS and DFS,5,false,
-27,4,Solve two graph problems,6,false,
-28,4,Write a short error log,7,false,
+1,1,Complete daily practice,1,true,2025-10-21
+2,2,Complete daily practice,1,true,2025-10-21
+3,3,Complete daily practice,1,true,2025-10-21
+4,4,Complete daily practice,1,true,2025-10-21
+5,5,Complete daily practice,1,true,2025-10-21
+6,6,Complete daily practice,1,true,2025-10-21
+7,7,Complete daily practice,1,true,2025-10-21
+8,8,Complete daily practice,1,true,2025-10-21
+9,9,Complete daily practice,1,true,2025-10-21
+10,10,Complete daily practice,1,true,2025-10-21
+11,11,Complete daily practice,1,true,2025-10-21
+12,12,Complete daily practice,1,true,2025-10-21
+13,13,Complete daily practice,1,true,2025-10-21
+14,14,Complete daily practice,1,true,2025-10-21
+15,15,Complete daily practice,1,true,2025-10-21
+16,16,Complete daily practice,1,true,2025-10-21
+17,17,Complete daily practice,1,true,2025-10-21
+18,18,Complete daily practice,1,true,2025-10-21
+19,19,Complete daily practice,1,true,2025-10-21
+20,20,Complete daily practice,1,true,2025-10-21

@@ -2,11 +2,12 @@ import { motion } from "framer-motion";
 import { Award, TrendingUp, Zap } from "lucide-react";
 
 export default function PointsDisplay({ points = 0, level = 1 }) {
-  const nextLevelPoints = level * 500;
-  const currentLevelPoints = (level - 1) * 500;
-  const pointsInLevel = points - currentLevelPoints;
-  const pointsToNext = nextLevelPoints - points;
-  const progress = (pointsInLevel / (nextLevelPoints - currentLevelPoints)) * 100;
+  const step = 150;
+  const currentLevelPoints = (level - 1) * step;
+  const nextLevelPoints = level * step;
+  const pointsInLevel = Math.max(0, points - currentLevelPoints);
+  const pointsToNext = Math.max(0, nextLevelPoints - points);
+  const progress = Math.min(100, (pointsInLevel / step) * 100);
 
   return (
     <motion.div

@@ -14,7 +14,7 @@ def departments(db: Session = Depends(get_db)):
 
 
 @router.get("/career-paths")
-def career_paths(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def career_paths(db: Session = Depends(get_db)):
     rows = db.query(CareerPath).all()
     return [
         {

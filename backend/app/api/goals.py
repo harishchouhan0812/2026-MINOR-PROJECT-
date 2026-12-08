@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -20,6 +20,7 @@ def serialize_goal(goal: StudentGoal) -> dict:
         "description": goal.description,
         "status": goal.status,
         "deadline": goal.deadline.isoformat() if goal.deadline else None,
+        "completed_at": goal.completed_at.isoformat() if goal.completed_at else None,
         "insight_id": goal.insight_id,
         "progress": round((complete / len(tasks)) * 100, 1) if tasks else 0,
         "tasks": [
@@ -89,6 +90,7 @@ def complete_goal(goal_id: int, student: Student = Depends(get_current_student),
     if goal is None:
         raise HTTPException(status_code=404, detail="Goal not found")
     goal.status = "completed"
+    goal.completed_at = datetime.now(timezone.utc)
     for task in goal.tasks:
         if not task.is_complete:
             task.is_complete = True
@@ -123,3 +125,20 @@ def toggle_task(
         )
     db.commit()
     return serialize_goal(goal)
+
+
+@router.delete("/{goal_id}")
+def delete_goal(goal_id: int, student: Student = Depends(get_current_student), db: Session = Depends(get_db)):
+    """Delete a goal and all its associated tasks."""
+    goal = db.query(StudentGoal).filter(StudentGoal.id == goal_id, StudentGoal.student_id == student.id).one_or_none()
+    if goal is None:
+        raise HTTPException(status_code=404, detail="Goal not found")
+    
+    # Delete all tasks first (cascade should handle this, but explicit is better)
+    db.query(GoalTask).filter(GoalTask.goal_id == goal.id).delete()
+    
+    # Delete the goal
+    db.delete(goal)
+    db.commit()
+    
+    return {"success": True, "message": "Goal deleted successfully"}

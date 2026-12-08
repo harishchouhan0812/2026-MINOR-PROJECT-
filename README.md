@@ -1,330 +1,408 @@
-# 🎓 STUDENT OS - AI-Powered Academic Intelligence Platform
+# 🎓 STUDENT OS - Intelligent Student Performance Management System
 
-A modern, Gen Z-focused academic performance tracking and improvement platform with AI mentorship, gamification, and real-time insights.
+A comprehensive student analytics platform with real-time performance tracking, risk prediction, and AI-powered insights.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
-![React](https://img.shields.io/badge/react-18+-blue.svg)
-
-## ✨ Features
-
-### 🎯 Core Features
-- **📊 Real-time Dashboard** - Academic performance overview with interactive charts
-- **🤖 AI Mentor** - Personalized career-focused guidance with LLM integration
-- **📈 Growth Tracking** - GitHub-style activity heatmap with manual logging
-- **🏆 Class Ranking** - Anonymous leaderboard with privacy controls (mask/unmask)
-- **🎖️ Achievement System** - 6 colorful 3D badges with progress tracking
-- **🎯 Goal Management** - Set, track, and complete learning goals
-- **🔍 Diagnostics** - Skill assessments and gap analysis
-- **💡 Insights Engine** - Automated pattern detection and recommendations
-
-### 🎨 Premium UI/UX
-- **3D Visual Effects** - Gradients, shadows, glows, and animations
-- **Dark/Light Mode** - Beautiful themes with smooth transitions
-- **Responsive Design** - Mobile-friendly across all devices
-- **Smooth Animations** - Framer Motion powered interactions
-- **Vibrant Colors** - Each feature has unique, eye-catching colors
-
-### 🎮 Gamification
-- **Points System** - Earn points for activities and goals (10pts per activity, 100pts per goal)
-- **Leveling System** - Progress through levels (1 level per 100 points)
-- **Streak Tracking** - Build consistency with daily streaks
-- **Achievement Badges** - 6 unique badges with 3D designs
-- **Anonymous Ranking** - Compete with classmates privately
+---
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.11+
-- Node.js 18+
-- npm or yarn
+- **Python 3.12+**
+- **Node.js 18+** 
+- **npm**
 
-### Installation
+### Installation & Run
 
-1. **Clone the repository**
 ```bash
+# 1. Clone the repository
 git clone https://github.com/harishchouhan0812/Student-os.git
 cd Student-os
-```
 
-2. **Setup Backend**
-```bash
+# 2. Backend Setup
 cd backend
 pip install -r requirements.txt
-python -m app.cli import-csv  # Load demo data
-```
 
-3. **Setup Frontend**
-```bash
-cd frontend
-npm install
-```
+# Import 500 demo students
+python import_500_students.py
 
-4. **Configure Environment**
-```bash
-cd backend
-cp .env.example .env
-# Edit .env with your settings (optional: add LLM_API_KEY for AI Mentor)
-```
-
-### Running the Application
-
-**Terminal 1 - Backend:**
-```bash
-cd backend
+# Start backend server
 python -m uvicorn app.main:app --reload --port 8001
-```
 
-**Terminal 2 - Frontend:**
-```bash
-cd frontend
+# 3. Frontend Setup (new terminal)
+cd ../frontend
+npm install
 npm run dev
+
+# 4. Open in browser
+http://localhost:5173
 ```
 
-**Access the app:** http://localhost:5173
+**That's it! AI Mentor works automatically with no API keys needed!**
 
-## 🔐 Demo Credentials
+---
 
-### Student Account
-- **Email:** `aarav.mehta@studentos.demo`
-- **Password:** `Student@123`
+## 🤖 AI Mentor Setup (Optional)
 
-### Faculty Account
-- **Email:** `faculty.ananya@studentos.demo`
-- **Password:** `Faculty@123`
+The AI Mentor provides personalized study advice. **It works out of the box with no setup required!**
 
-### Admin Account
-- **Email:** `admin.college@studentos.demo`
-- **Password:** `College@123`
+### Default Mode: Built-in Smart Engine ✅
+- **NO API key needed**
+- **Works offline**
+- **FREE forever**
+- Uses your actual performance data to provide:
+  - 7-day study plans
+  - Subject priorities
+  - Topic recommendations
+  - Performance improvement tips
 
-## 📱 Key Pages
+**Just login and start using it - no configuration needed!**
 
-### Dashboard
-- Academic performance overview
-- **Class ranking card** with mask/unmask toggle
-- Performance trends and insights
-- Subject-wise breakdowns
+---
 
-### Growth Page
-- **Activity logging** - Manually log study sessions, practice, etc.
-- GitHub-style contribution calendar
-- **6 Achievement badges** with 3D designs
-- Streak tracking and celebrations
-- Weekly/monthly statistics
+### Optional: Upgrade to Advanced AI (For Students Who Want It)
 
-### AI Mentor
-- Career-personalized advice
-- Focuses on relevant subjects only
-- Context-aware responses
-- Chat history
+Students can optionally configure their own API keys in the app for conversational AI:
 
-### Profile
-- Career path selection
-- Personal information
-- Goal preferences
+1. Login as student
+2. Go to AI Mentor page
+3. Click "Configure API Key" (gear icon)
+4. Choose provider:
+   - **OpenAI** (ChatGPT) - Best quality, paid
+   - **Google Gemini** - Free tier available
+   - **Groq** - Free, ultra-fast
+   - **Ollama** - Local, offline
 
-## 🎨 Design Highlights
+5. Enter your API key
+6. Test connection
+7. Save and start chatting!
 
-### Ranking Card (Dashboard)
-- **Color-coded by performance:**
-  - 🟢 Emerald: Top 10% (90-100th percentile)
-  - 🔵 Blue: Top 25% (75-90th percentile)
-  - 🟡 Amber: Top 50% (50-75th percentile)
-  - ⚪ Slate: Below 50%
-- 3D icon changes by rank (Crown #1, Trophy top 3, Medal top 10)
-- Performance breakdown shows where you lack
-- Eye/EyeOff toggle for privacy
+**Get Your API Keys (Optional):**
+- OpenAI: https://platform.openai.com/api-keys
+- Google Gemini: https://aistudio.google.com/app/apikey
+- Groq: https://console.groq.com/keys (Free!)
+- Ollama (Local): https://ollama.com/download
 
-### Achievement Badges (Growth)
-1. 🔥 **Week Warrior** (Rose) - 7-day streak
-2. 🎯 **Goal Achiever** (Emerald) - First goal completed
-3. 📊 **Active Learner** (Blue) - 30 days of activity
-4. ✓ **Goal Master** (Purple) - 5 goals completed
-5. ⚡ **Consistency Champion** (Amber) - 30-day streak
-6. 👑 **Elite Performer** (Teal) - 50+ active days
+---
+
+## 🔐 Login Credentials
+
+### Demo Accounts (All Active)
+
+| Role    | Email                              | Password      |
+|---------|------------------------------------|---------------|
+| Student | `tanvi.jain1@studentos.demo`       | `Student@123` |
+| Faculty | `faculty.ananya@studentos.demo`    | `Faculty@123` |
+| Admin   | `admin.college@studentos.demo`     | `College@123` |
+
+**Note:** 500 students are pre-loaded. All have password `Student@123`
+
+---
+
+## 📊 Key Features
+
+### For Students
+- **📈 Performance Dashboard** - Real-time GPA, ranking, attendance tracking
+- **🎯 Goal Management** - Set and track academic goals
+- **🏆 Gamification** - Points, badges, levels, leaderboard
+- **🤖 AI Mentor** - Personalized study recommendations
+- **📚 Learning Activities** - Track study sessions, resources
+- **💬 Growth Insights** - Performance trends and analytics
+
+### For Faculty
+- **👥 Student Overview** - 500 students with complete data
+- **⚠️ Risk Detection** - Automatic at-risk student identification
+- **📊 Performance Analytics** - Class-wide statistics
+- **🔍 Search & Filter** - By name, semester, performance
+- **📈 Trend Analysis** - Student progress tracking
+
+### For Admins
+- **👤 User Management** - Delete/suspend accounts
+- **📂 Dataset Import** - Bulk student data upload
+- **📊 System Analytics** - Platform-wide insights
+- **🔐 Access Control** - Role-based permissions
+
+---
+
+## ⚠️ At-Risk Student Calculation
+
+### Current Method (Rule-Based)
+Students are flagged as **At-Risk** if:
+- **Primary**: Overall percentage < 60%
+- **Critical**: Overall percentage < 45%
+
+### Additional Risk Factors
+- Poor attendance (< 75%)
+- Low activity engagement (< 500 points)
+- Bottom 15% of class ranking
+
+### ML-Based Risk Prediction (Available)
+We've included ML training scripts that can:
+- Train multiple models (Logistic Regression, Random Forest, XGBoost, SVM, Naive Bayes)
+- Compare accuracy, precision, recall, F1-score
+- Use best model for predictions instead of fixed threshold
+- Files: `backend/ml_service/train_models.py` and `backend/ml_service/predict.py`
+
+**To enable ML predictions:**
+```bash
+cd backend
+python -m ml_service.train_models
+# This will train models and save the best one
+# Then predictions will automatically use ML instead of rule-based
+```
+
+---
+
+## 🗂️ Project Structure
+
+```
+Student-os/
+├── backend/                 # FastAPI Python backend
+│   ├── app/
+│   │   ├── api/            # API endpoints
+│   │   ├── models/         # Database models
+│   │   ├── services/       # Business logic
+│   │   └── core/           # Auth, security, config
+│   ├── ml_service/         # ML prediction system
+│   │   ├── train_models.py # Train & compare models
+│   │   ├── predict.py      # Load model & predict
+│   │   └── models/         # Saved trained models
+│   ├── import_500_students.py
+│   └── requirements.txt
+├── frontend/               # React + Vite frontend
+│   ├── src/
+│   │   ├── pages/         # All page components
+│   │   ├── components/    # Reusable components
+│   │   ├── context/       # Auth & state management
+│   │   └── App.jsx
+│   └── package.json
+└── dataset/               # Sample student data (500 students)
+```
+
+---
 
 ## 🛠️ Tech Stack
 
 ### Backend
 - **FastAPI** - Modern Python web framework
-- **SQLAlchemy** - ORM for database operations
-- **SQLite** - Database (easily upgradeable to PostgreSQL)
+- **SQLAlchemy** - ORM for database
+- **SQLite** - Database (can switch to PostgreSQL)
 - **Pydantic** - Data validation
-- **httpx** - HTTP client for LLM API calls
+- **JWT** - Authentication
+- **scikit-learn** - ML models (optional)
 
 ### Frontend
-- **React 18** - UI library
+- **React 18** - UI framework
 - **Vite** - Build tool
-- **Tailwind CSS** - Utility-first styling
-- **Framer Motion** - Animation library
-- **Recharts** - Chart library
-- **Lucide React** - Icon library
-
-## 📊 Points System
-
-### Earning Points
-- **10 points** per activity logged
-- **100 points** per goal completed
-- **25 points** per active goal
-- **200 bonus** at 30 activities
-- **300 bonus** at 60 activities
-
-### Level Progression
-- Level = Total Points ÷ 100
-- Example: 450 points = Level 4
-
-## 🤖 AI Mentor Setup (Optional)
-
-To enable AI-powered mentorship:
-
-1. Get an API key from:
-   - OpenAI (https://platform.openai.com)
-   - Groq (https://console.groq.com) - Free & Fast
-   - Together AI (https://api.together.xyz)
-   - Or run locally with Ollama
-
-2. Edit `backend/.env`:
-```env
-LLM_API_KEY=your-api-key-here
-LLM_BASE_URL=https://api.openai.com/v1
-LLM_MODEL=gpt-4o-mini
-```
-
-3. Restart backend server
-
-**Note:** The app works perfectly without AI - it just shows setup instructions in the Mentor page.
-
-## 📁 Project Structure
-
-```
-student-os/
-├── backend/
-│   ├── app/
-│   │   ├── api/          # API endpoints
-│   │   ├── core/         # Config, security, dependencies
-│   │   ├── models/       # Database models
-│   │   ├── services/     # Business logic
-│   │   └── ai/           # AI mentor provider
-│   ├── tests/            # Backend tests
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── pages/        # Page components
-│   │   ├── components/   # Reusable components
-│   │   ├── context/      # React context (Auth, Theme)
-│   │   └── services/     # API client
-│   └── package.json
-└── dataset/              # Demo data CSV files
-```
-
-## 🧪 Testing
-
-### Test Activity Logging
-1. Go to Growth page
-2. Click "Log Activity"
-3. Select type, enter duration and description
-4. Submit - calendar updates immediately
-5. Go to Dashboard - points increased by +10
-
-### Test Ranking System
-1. Note current rank and points
-2. Log multiple activities
-3. Return to Dashboard
-4. Points and rank updated
-
-### Test Badges
-1. Log activities for 7 consecutive days
-2. "Week Warrior" badge earned
-3. Progress bars update for other badges
-
-## 🎯 Key Features Explained
-
-### Activity Logging
-- 6 activity types: Study, Practice, Revision, Project, Reading, Break
-- Each activity = +10 points toward ranking
-- Saves to database (real, not demo)
-- Updates calendar in real-time
-- Triggers celebrations at milestones
-
-### Class Ranking
-- Anonymous leaderboard by department
-- Calculated in real-time (no caching)
-- Privacy toggle (mask/unmask your rank)
-- Performance breakdown shows:
-  - Your activities vs class average
-  - Your goals vs class average
-  - Specific improvement suggestions
-
-### Career-Focused AI
-- Personalizes advice to your career path
-- Ignores irrelevant subjects
-- Example: "Government Jobs" path focuses on GK, Reasoning, English
-- Uses actual performance data (no invented marks)
-
-## 🌙 Dark Mode
-
-Toggle between light and dark themes:
-- Click moon/sun icon (top-right)
-- Preference saved to localStorage
-- All pages styled for both modes
-- Smooth transitions
-
-## 🔒 Security
-
-- JWT-based authentication
-- Password hashing with bcrypt
-- CORS protection
-- SQL injection prevention (SQLAlchemy ORM)
-- Environment variable configuration
-
-## 📈 Future Enhancements
-
-- [ ] Real-time notifications
-- [ ] Export reports (PDF)
-- [ ] Calendar integration (Google Calendar)
-- [ ] Social features (share streaks)
-- [ ] Exam countdown timers
-- [ ] Study group formation
-- [ ] Resource recommendations
-- [ ] Mobile app (React Native)
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🙏 Acknowledgments
-
-- Built with modern web technologies
-- Inspired by GitHub's contribution graph
-- Designed for Gen Z students
-- Focus on evidence-based insights
-
-## 📞 Support
-
-For issues, questions, or suggestions:
-- Open an issue on GitHub
-- Contact: harishchouhan0812@gmail.com
-
-## 🎉 Features Showcase
-
-### Dashboard
-![Dashboard with ranking card, charts, and insights]
-
-### Growth Page
-![Activity calendar with badges and streak counter]
-
-### AI Mentor
-![Chat interface with career-focused guidance]
-
-### Dark Mode
-![Beautiful dark theme across all pages]
+- **Tailwind CSS** - Styling
+- **React Router** - Navigation
+- **Lucide Icons** - Icon library
+- **Recharts** - Data visualization
 
 ---
 
-**Made with ❤️ for students who want to excel**
+## 📡 API Endpoints
 
-**Start your journey:** http://localhost:5173
+### Authentication
+- `POST /api/auth/login` - User login
+- `POST /api/auth/logout` - User logout
+
+### Student
+- `GET /api/students/me` - Get current student profile
+- `GET /api/ranking/me` - Get student ranking & points
+- `GET /api/dashboard/me` - Student dashboard data
+- `POST /api/goals` - Create new goal
+- `GET /api/activities` - Get learning activities
+
+### Faculty
+- `GET /api/admin/faculty-students` - All students with rankings
+- `GET /api/students/{id}` - Specific student details
+
+### Admin
+- `POST /api/admin/import` - Import dataset
+- `DELETE /api/admin/users/{id}` - Delete user
+- `PATCH /api/admin/users/{id}/suspend` - Suspend user
+
+---
+
+## 🎨 Features in Detail
+
+### Performance Calculation
+```
+Overall Percentage = (Total Marks Obtained / Total Max Marks) × 100
+
+Points System:
+- Learning Activity = 10 points
+- Completed Goal = 100 points
+- Bonus for consistency (30+ activities) = 200 points
+- Bonus for consistency (60+ activities) = 300 points
+
+Level = Total Points ÷ 100
+```
+
+### Attendance Tracking
+```
+Attendance % = (Total Attended / Total Conducted) × 100
+
+Aggregated across all subjects for the semester
+```
+
+### Ranking Algorithm
+1. Sort students by overall_percentage (descending)
+2. Assign ranks: #1 = highest performer
+3. Tie-breaking: If equal percentage, compare total_points
+
+---
+
+## 🔧 Troubleshooting
+
+### Backend won't start
+```bash
+# Check Python version
+python --version  # Should be 3.12+
+
+# Reinstall dependencies
+pip install -r requirements.txt --force-reinstall
+
+# Check port 8001 is free
+netstat -ano | findstr :8001
+```
+
+### Frontend won't start
+```bash
+# Delete node_modules and reinstall
+rm -rf node_modules package-lock.json
+npm install
+
+# Check port 5173 is free
+netstat -ano | findstr :5173
+```
+
+### Database issues
+```bash
+# Delete and recreate database
+cd backend
+rm student_os.db
+python import_500_students.py
+```
+
+### Login not working
+- **Ensure backend is running** on http://127.0.0.1:8001
+- **Check credentials** - Use exact emails from table above
+- **Clear browser cache** - Logout and clear localStorage
+- **Check browser console** - Look for CORS or network errors
+
+---
+
+## 🧪 Testing
+
+### Manual Testing Checklist
+- [ ] Student login → Dashboard loads
+- [ ] Faculty login → See 500 students
+- [ ] Admin login → Can import dataset
+- [ ] Student can create goals
+- [ ] Student can log activities
+- [ ] Faculty can see at-risk students (160 total)
+- [ ] Rankings update correctly
+- [ ] Search/filter works
+
+### API Testing
+```bash
+# Test backend health
+curl http://127.0.0.1:8001/api/health
+
+# Test login
+curl -X POST http://127.0.0.1:8001/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"tanvi.jain1@studentos.demo","password":"Student@123"}'
+```
+
+---
+
+## 📈 Future Enhancements
+
+### Planned Features
+- [ ] **WhatsApp Integration** - Auto-alerts for attendance/red flags
+- [ ] **Student Complaint System** - Direct communication to faculty
+- [ ] **Dark Mode Improvements** - Better contrast and visibility
+- [ ] **Semester Distribution** - Equal student distribution across Sem 1-8
+- [ ] **Email Notifications** - For account actions, grades
+- [ ] **Mobile App** - React Native version
+- [ ] **Advanced ML** - Deep learning risk prediction
+- [ ] **Real-time Collaboration** - Student study groups
+
+---
+
+## 👨‍💻 Development
+
+### Running in Development Mode
+```bash
+# Backend with auto-reload
+cd backend
+python -m uvicorn app.main:app --reload --port 8001
+
+# Frontend with hot-reload
+cd frontend
+npm run dev
+```
+
+### Database Migrations
+```bash
+# Reset database (WARNING: Deletes all data)
+cd backend
+rm student_os.db
+python import_500_students.py
+```
+
+---
+
+## 📝 License
+
+This project is for educational purposes.
+
+---
+
+## 🤝 Contributing
+
+This is a demonstration project. For production use:
+1. Switch from SQLite to PostgreSQL
+2. Add proper user registration with email verification
+3. Implement rate limiting
+4. Add comprehensive logging
+5. Set up monitoring (Sentry, etc.)
+6. Add unit and integration tests
+7. Implement CI/CD pipeline
+
+---
+
+## 📞 Support
+
+For issues or questions:
+- Check the troubleshooting section above
+- Review browser console for errors
+- Check backend logs for API errors
+- Ensure all dependencies are installed
+
+---
+
+## 🎯 Current Status
+
+✅ **Working:**
+- Complete authentication system (3 roles)
+- 500 student dataset with realistic data
+- Faculty dashboard with risk detection
+- Student performance tracking
+- Gamification system (points, badges, levels)
+- Admin user management
+- ML prediction system (optional)
+
+⚠️ **Known Issues:**
+- Dark mode contrast needs improvement
+- Dataset not evenly distributed across semesters
+- WhatsApp integration not implemented yet
+- Complaint system not implemented yet
+
+---
+
+**Last Updated:** December 2024  
+**Version:** 2.0  
+**Status:** Production-Ready Demo

@@ -1,8 +1,11 @@
 from pathlib import Path
+from datetime import datetime
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
+from app.api.ranking import build_faculty_student_rankings
 from app.core.deps import require_roles
 from app.database.session import get_db
 from app.models import AuditLog, ImportBatch, Role, User
@@ -10,6 +13,69 @@ from app.services.audit import write_audit
 from app.services.importer import import_dataset
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
+
+
+class SuspendRequest(BaseModel):
+    suspend: bool
+
+
+@router.delete("/users/{user_id}")
+def delete_user(
+    user_id: int,
+    admin: User = Depends(require_roles("college_admin", "system_admin")),
+    db: Session = Depends(get_db)
+):
+    """Delete a user account"""
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    # Prevent self-deletion
+    if user.id == admin.id:
+        raise HTTPException(status_code=400, detail="Cannot delete your own account")
+    
+    write_audit(db, admin.id, "delete_user", "user", f"Deleted user {user.email}")
+
+    # Detach linked student/audit references before removing user to avoid FK errors
+    if user.student:
+        user.student.user_id = None
+    db.query(AuditLog).filter(AuditLog.user_id == user.id).update({"user_id": None})
+    db.query(ImportBatch).filter(ImportBatch.user_id == user.id).update({"user_id": None})
+
+    db.delete(user)
+    db.commit()
+    
+    return {"success": True, "message": f"User {user.full_name} deleted successfully"}
+
+
+@router.patch("/users/{user_id}/suspend")
+def toggle_user_suspend(
+    user_id: int,
+    payload: SuspendRequest,
+    admin: User = Depends(require_roles("college_admin", "system_admin")),
+    db: Session = Depends(get_db)
+):
+    """Suspend or activate a user account"""
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    # Prevent self-suspension
+    if user.id == admin.id:
+        raise HTTPException(status_code=400, detail="Cannot suspend your own account")
+    
+    user.is_active = not payload.suspend
+    
+    action = "suspend" if payload.suspend else "activate"
+    write_audit(db, admin.id, f"{action}_user", "user", f"{action.title()}d user {user.email}")
+    
+    db.commit()
+    
+    return {
+        "success": True,
+        "message": f"User {user.full_name} {'suspended' if payload.suspend else 'activated'} successfully",
+        "is_active": user.is_active
+    }
 
 
 @router.get("/users")
@@ -22,6 +88,8 @@ def list_users(user: User = Depends(require_roles("college_admin", "system_admin
             "full_name": item.full_name,
             "role": item.role.name,
             "is_active": item.is_active,
+            "is_approved": item.is_approved,
+            "approval_status": item.approval_status,
         }
         for item in rows
     ]
@@ -91,3 +159,13 @@ def import_history(
         }
         for item in rows
     ]
+
+
+
+@router.get("/faculty-students")
+def get_faculty_student_rankings(
+    user: User = Depends(require_roles("faculty", "college_admin", "system_admin")),
+    db: Session = Depends(get_db)
+):
+    """Get all students with rankings - for faculty dashboard."""
+    return build_faculty_student_rankings(db)

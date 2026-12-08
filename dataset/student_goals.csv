@@ -1,5 +1,21 @@
 id,student_id,title,description,status,deadline,created_at
-1,2,Rebuild Linked List fluency,"Short daily practice covering insertion, deletion, and tracing.",active,2025-11-15,2025-10-20
-2,3,Raise DSA lab implementation quality,Convert lecture notes into working programs each week.,active,2025-11-20,2025-10-12
-3,1,Keep DSA improvement going,Maintain the current revision cadence through the next quiz.,active,2025-11-10,2025-10-08
-4,9,Practice graph algorithms,"BFS, DFS, and adjacency list implementations.",active,2025-11-18,2025-10-16
+1,1,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+2,2,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+3,3,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+4,4,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+5,5,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+6,6,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+7,7,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+8,8,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+9,9,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+10,10,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+11,11,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+12,12,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+13,13,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+14,14,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+15,15,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+16,16,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+17,17,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+18,18,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+19,19,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20
+20,20,Improve programming skills,Practice daily coding problems,active,2025-12-31,2025-10-20

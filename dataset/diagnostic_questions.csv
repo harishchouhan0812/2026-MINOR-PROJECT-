@@ -1,13 +1,2 @@
 id,subject_id,topic_id,question,option_a,option_b,option_c,option_d,correct_option,difficulty,is_reviewed,is_placeholder
-1,1,1,Placeholder: which array operation is typically O(1) when appending with spare capacity?,Random insert at index 0,Append at the end,Search for a value,Delete at index 0,B,easy,false,true
-2,1,1,Placeholder: what does an array index represent?,A hash of the value,A position in contiguous storage,A network port,A process ID,B,easy,false,true
-3,1,2,Placeholder: which structure uses nodes with a pointer to the next node?,Array,Linked list,Hash set,Matrix,B,easy,false,true
-4,1,2,Placeholder: deleting the head of a singly linked list is typically:,O(n log n),O(1),O(n^2),O(n!),B,medium,false,true
-5,1,3,Placeholder: an in-order traversal of a binary search tree visits keys:,Randomly,In sorted order,By hash,By memory address,B,medium,false,true
-6,1,3,Placeholder: the height of a single-node tree is usually treated as:,n,0 or 1 depending on convention,n log n,infinity,B,easy,false,true
-7,1,4,Placeholder: BFS on an unweighted graph finds:,Longest path,A shortest path in hops,Minimum spanning tree only,Topological cycles,B,medium,false,true
-8,1,4,Placeholder: an adjacency list stores:,Only a dense matrix,Neighbors of each vertex,CPU registers,SQL indexes,B,easy,false,true
-9,2,7,Placeholder: SELECT filters rows using which clause?,GROUP BY,WHERE,JOIN,INDEX,B,easy,false,true
-10,2,7,Placeholder: a PRIMARY KEY uniquely identifies:,A column type,A row in a table,A file path,A socket,B,easy,false,true
-11,2,6,Placeholder: 3NF is primarily concerned with:,Network latency,Removing certain transitive dependencies,UI layout,Thread priority,B,medium,false,true
-12,3,10,Placeholder: round-robin scheduling uses:,A time quantum,Shortest remaining time only,Priority inversion only,Disk cylinders,A,easy,false,true
+1,1,1,Sample question?,A,B,C,D,B,easy,false,true
