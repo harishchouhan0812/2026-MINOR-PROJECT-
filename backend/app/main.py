@@ -43,9 +43,13 @@ app = FastAPI(
     description="Personalized student intelligence platform. Synthetic demo data is fictional.",
     lifespan=lifespan,
 )
+
+# Allow all Vercel preview URLs + configured origins
+cors_origins = settings.cors_origin_list
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
+    allow_origins=cors_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
