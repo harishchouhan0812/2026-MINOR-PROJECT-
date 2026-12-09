@@ -1,9 +1,0 @@
-subject_id,college_id,subject_code,subject_name,default_semester,department
-SUB-001,COLL-001,CS301,Data Structures and Algorithms,3,CSE
-SUB-002,COLL-001,CS302,Database Management Systems,3,CSE
-SUB-003,COLL-001,CS303,Operating Systems,3,CSE
-SUB-004,COLL-001,CS304,Computer Networks,3,CSE
-SUB-005,COLL-001,CS501,Software Engineering,5,CSE
-SUB-006,COLL-001,CS502,Design and Analysis of Algorithms,5,CSE
-SUB-007,COLL-001,IT501,Web Technologies,5,IT
-SUB-008,COLL-001,IT502,Python Programming,5,IT
